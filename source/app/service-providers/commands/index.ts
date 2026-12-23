@@ -35,6 +35,7 @@ import ImportLangFile from './import-lang-file'
 import ImportFiles from './import'
 import IncreasePomodoro from './increase-pomodoro'
 import LanguageTool from './language-tool'
+import LogicCheck from './logic-check'
 import OpenAttachment from './open-attachment'
 import OpenAuxWindow from './open-aux-window'
 import Print from './print'
@@ -78,6 +79,7 @@ export const commands = [
   ImportLangFile,
   IncreasePomodoro,
   LanguageTool,
+  LogicCheck,
   OpenAttachment,
   OpenAuxWindow,
   Print,

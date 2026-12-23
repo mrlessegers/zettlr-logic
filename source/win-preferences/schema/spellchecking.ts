@@ -78,6 +78,49 @@ export function getSpellcheckingFields (config: ConfigOptions): PreferencesField
       ]
     },
     {
+      title: trans('Logic and fallacies'),
+      infoString: trans('Marks wording that often signals a fallacy while you write. These checks run on your computer.'),
+      group: PreferencesGroups.Spellchecking,
+      titleField: {
+        type: 'switch',
+        model: 'editor.lint.logic.active'
+      },
+      help: undefined,
+      fields: [
+        {
+          type: 'form-text',
+          display: 'sub-heading',
+          contents: trans('Deep check with Claude')
+        },
+        {
+          type: 'form-text',
+          display: 'info',
+          contents: trans('The deep check reads whole arguments and can also outline and map them. It only runs when you start it from the statusbar or the context menu, and it sends the text you choose to Anthropic. It requires an API key from platform.claude.com and is billed to that account.')
+        },
+        {
+          type: 'text',
+          label: trans('Claude API key'),
+          model: 'editor.lint.logic.apiKey',
+          placeholder: 'sk-ant-…',
+          reset: true
+        },
+        { type: 'separator' },
+        {
+          type: 'list',
+          valueType: 'record',
+          keyNames: [ 'name', 'id' ],
+          columnLabels: [ trans('Name'), trans('Rule ID') ],
+          label: trans('Checks you have turned off'),
+          model: 'editor.lint.logic.ignoredRules',
+          deletable: true,
+          deleteLabel: trans('Re-enable'),
+          editable: false,
+          striped: true,
+          emptyMessage: trans('No ignored rules.')
+        }
+      ]
+    },
+    {
       title: trans('LanguageTool'),
       infoString: trans('LanguageTool can check your texts for typos, grammatical, and stylistic issues. By default, LanguageTool sends your texts to the official servers. You can also self-host the software.'),
       group: PreferencesGroups.Spellchecking,

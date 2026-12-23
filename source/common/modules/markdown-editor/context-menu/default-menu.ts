@@ -20,6 +20,7 @@ import { type SyntaxNode } from '@lezer/common'
 import { forEachDiagnostic, type Diagnostic, forceLinting, setDiagnostics } from '@codemirror/lint'
 import { extractLTSpellcheckSuggestionsFrom, isLanguageToolMisspelling } from '../linters/language-tool'
 import { getFormatMenuItems } from './format-items'
+import { getLogicCheckMenuItems } from '../statusbar/logic-check'
 
 const ipcRenderer = window.ipc
 const suggestionCache = new Map<string, string[]>()
@@ -182,7 +183,11 @@ export async function defaultMenu (view: EditorView, node: SyntaxNode, coords: {
     { type: 'separator' }
   )
 
-  const tpl: AnyMenuItem[] = getFormatMenuItems(view)
+  const tpl: AnyMenuItem[] = [
+    ...getFormatMenuItems(view),
+    { type: 'separator' },
+    { type: 'submenu', label: trans('Logic'), submenu: getLogicCheckMenuItems(view) }
+  ]
 
   // If we found a diagnostic earlier and a word, add the suggestion items
   if (diagnostic !== undefined && misspelledWord !== undefined) {

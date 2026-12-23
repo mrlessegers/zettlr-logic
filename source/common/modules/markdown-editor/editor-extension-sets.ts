@@ -54,6 +54,7 @@ import { backgroundLayers } from './plugins/code-background'
 import { emacs } from '@replit/codemirror-emacs'
 import { distractionFree } from './plugins/distraction-free'
 import { languageTool } from './linters/language-tool'
+import { logicCheck } from './linters/logic-check'
 import { statusbar } from './statusbar'
 import { renderers } from './renderers'
 import { mdPasteDropHandlers } from './plugins/md-paste-drop-handlers'
@@ -287,6 +288,10 @@ export function getMarkdownExtensions (options: CoreExtensionOptions): Extension
     hasLinters = true // We always add this linter
   }
 
+  if (options.initialConfig.lintLogic) {
+    hasLinters = true // We always add this linter
+  }
+
   if (hasLinters) {
     // If there's any linter (except the spellchecker), add a lint gutter
     mdLinterExtensions.push(
@@ -324,6 +329,7 @@ export function getMarkdownExtensions (options: CoreExtensionOptions): Extension
     typewriter,
     distractionFree,
     tocField,
+    logicCheck, // Should be after tocField
     projectInfoField,
     markdownFolding, // Should be before footnoteGutter
     autocomplete,

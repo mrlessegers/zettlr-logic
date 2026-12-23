@@ -1,0 +1,99 @@
+name: Build installers
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22'
+  # This is a modified version, so it must not offer official updates, which
+  # would replace it.
+  ZETTLR_DISABLE_UPDATE_CHECK: '1'
+
+jobs:
+  check:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: corepack enable
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: yarn
+      - run: yarn install --immutable
+      - run: yarn lint
+      - run: yarn test
+
+  macos:
+    name: macOS (${{ matrix.arch }})
+    needs: check
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: arm64, script: mac-arm }
+          - { arch: x64, script: mac-x64 }
+    env:
+      npm_config_arch: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: corepack enable
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: yarn
+      - run: yarn install --immutable
+      - run: yarn package:${{ matrix.script }}
+      # Without a paid Apple certificate, sign the app for local use. Apple
+      # silicon refuses to run apps that carry no signature at all.
+      - name: Sign
+        run: |
+          APP="out/Zettlr-darwin-${{ matrix.arch }}/Zettlr.app"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+      - name: Start the app
+        if: matrix.arch == 'arm64'
+        run: node scripts/smoke-test.mjs out/Zettlr-darwin-arm64/Zettlr.app/Contents/MacOS/Zettlr
+      - name: Create disk image
+        run: |
+          mkdir -p dmg release
+          mv "out/Zettlr-darwin-${{ matrix.arch }}/Zettlr.app" dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname Zettlr -srcfolder dmg -format UDZO "release/Zettlr-logic-mac-${{ matrix.arch }}.dmg"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: mac-${{ matrix.arch }}
+          path: release/*.dmg
+          if-no-files-found: error
+
+  windows:
+    name: Windows (x64)
+    needs: check
+    runs-on: windows-latest
+    env:
+      npm_config_arch: x64
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: choco install unzip -y --no-progress
+      - run: yarn package:win-x64
+      - name: Start the app
+        run: node scripts/smoke-test.mjs out/Zettlr-win32-x64/Zettlr.exe
+      - run: yarn release:win-x64
+      - run: mv release/Zettlr-*-x64.exe release/Zettlr-logic-windows-x64.exe
+        shell: bash
+      - uses: actions/upload-artifact@v6
+        with:
+          name: windows-x64
+          path: release/Zettlr-logic-windows-x64.exe
+          if-no-files-found: error

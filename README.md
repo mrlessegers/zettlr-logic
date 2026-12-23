@@ -1,3 +1,5 @@
+> This is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr) (GPL-3.0). It adds a logic and fallacy checker and argument maps. It is not an official Zettlr release.
+
 <h1 align="center">
   <a href="https://github.com/Zettlr/Zettlr">
     <img src="https://raw.githubusercontent.com/Zettlr/Zettlr/master/resources/icons/png/1024x1024.png" alt="Zettlr" width="256" height="256" />

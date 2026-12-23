@@ -46,6 +46,7 @@
     "forge": "./forge.config.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@cds/core": "^6.17.0",
     "@codemirror/autocomplete": "^6.20.4",
     "@codemirror/collab": "^6.1.1",

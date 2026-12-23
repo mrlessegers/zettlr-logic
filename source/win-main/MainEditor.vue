@@ -285,6 +285,8 @@ const editorConfiguration = computed<EditorConfigOptions>(() => {
     lintMarkdown: editor.lint.markdown,
     // The editor only needs to know if it should use languageTool
     lintLanguageTool: editor.lint.languageTool.active,
+    lintLogic: editor.lint.logic.active,
+    logicIgnoredRules: editor.lint.logic.ignoredRules.map(rule => rule.id),
     distractionFree: props.distractionFree.valueOf(),
     showStatusbar: editor.showStatusbar,
     showFormattingToolbar: editor.showFormattingToolbar,

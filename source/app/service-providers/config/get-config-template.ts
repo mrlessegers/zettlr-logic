@@ -12,6 +12,7 @@
  * END HEADER
  */
 
+import type { LogicIgnoredRuleEntry } from '@common/modules/logic-check/types'
 import { app, nativeTheme } from 'electron'
 import * as bcp47 from 'bcp-47'
 import getLanguageFile from '@common/util/get-language-file'
@@ -193,6 +194,11 @@ export interface ConfigOptions {
         provider: 'official'|'custom'
         customServer: string
         username: string
+        apiKey: string
+      }
+      logic: {
+        active: boolean
+        ignoredRules: LogicIgnoredRuleEntry[]
         apiKey: string
       }
     }
@@ -428,6 +434,11 @@ export function getConfigTemplate (): ConfigOptions {
           customServer: '',
           username: '',
           apiKey: ''
+        },
+        logic: {
+          active: true, // Offline rules that run while typing
+          ignoredRules: [], // Offline rules the user has turned off
+          apiKey: '' // Claude API key for the deep check
         }
       },
       autoCorrect: {

@@ -210,16 +210,8 @@ module.exports = {
     // with capital Z) we have to explicitly set executableName on the Linux
     // target.
     name: 'Zettlr',
-    // The certificate is written to the default keychain during CI build.
-    // See ./scripts/add-osx-cert.sh
-    osxSign: {
-      identity: 'Developer ID Application: Hendrik Erz (QS52BN8W68)',
-      'hardened-runtime': true,
-      'gatekeeper-assess': false,
-      entitlements: 'scripts/assets/entitlements.plist',
-      'entitlements-inherit': 'scripts/assets/entitlements.plist',
-      'signature-flags': 'library'
-    },
+    // This modified version has no Apple certificate. The build workflow signs
+    // the app ad hoc after packaging instead.
     // Since electron-notarize 1.1.0 it will throw instead of simply print a
     // warning to the console, so we have to actively check if we should
     // notarize or not. We do so by checking for the necessary environment

@@ -16,7 +16,7 @@ import { type EditorView } from '@codemirror/view'
 import { trans } from '@common/i18n-renderer'
 import showPopupMenu, { type AnyMenuItem } from '@common/modules/window-register/application-menu-helper'
 import { type StatusbarItem } from '.'
-import { createArgumentMap, logicCheckState, runDeepLogicCheck, type LogicCheckScope } from '../linters/logic-check'
+import { cancelLogicCheck, createArgumentMap, logicCheckState, runDeepLogicCheck, type LogicCheckScope } from '../linters/logic-check'
 
 /**
  * Returns the menu items that start a deep check or map the arguments
@@ -48,7 +48,20 @@ export function logicCheckStatus (state: EditorState, view: EditorView): Statusb
   }
 
   if (logic.running) {
-    return { content: `${trans('Logic')}: ${trans('working …')}` }
+    const { progress } = logic
+    const status = progress !== undefined && progress.total > 1
+      ? trans('working on part %s of %s …', String(progress.part), String(progress.total))
+      : trans('working …')
+    return {
+      content: `${trans('Logic')}: ${status}`,
+      title: trans('Click to stop'),
+      onClick (event) {
+        event.stopPropagation()
+        showPopupMenu({ x: event.clientX, y: event.clientY }, [
+          { label: trans('Stop'), type: 'normal', action: cancelLogicCheck }
+        ])
+      }
+    }
   }
 
   let status = trans('Check')
@@ -58,7 +71,7 @@ export function logicCheckStatus (state: EditorState, view: EditorView): Statusb
 
   return {
     content: `${trans('Logic')}: ${status}`,
-    title: trans('Check or map arguments. This sends the chosen text to Claude.'),
+    title: trans('Check arguments for fallacies and gaps, or map them.'),
     onClick (event) {
       event.stopPropagation()
       showPopupMenu({ x: event.clientX, y: event.clientY }, getLogicCheckMenuItems(view))

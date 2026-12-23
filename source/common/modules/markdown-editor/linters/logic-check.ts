@@ -7,8 +7,8 @@
  * License:         GNU GPL v3
  *
  * Description:     Marks possible fallacies and gaps in arguments. Offline
- *                  rules run while the user types. A deep check, which sends
- *                  text to Claude, only runs when the user starts it.
+ *                  rules run while the user types. A deep check, which uses
+ *                  an AI model, only runs when the user starts it.
  *
  * END HEADER
  */
@@ -53,6 +53,8 @@ export interface LocatedFinding {
 
 export interface LogicCheckState {
   running: boolean
+  /** Which part of the text the AI model is reading */
+  progress?: { part: number, total: number }
   /** The result of the last deep check, shown in the statusbar */
   lastResult?: { ok: boolean, message: string }
   findings: LocatedFinding[]
@@ -198,6 +200,19 @@ const logicLinter = linter(view => {
   return [ ...live, ...getDeepDiagnostics(view.state) ]
 }, { delay: 1000, needsRefresh, hideOn: tr => changesResults(tr) ? true : null })
 
+/** The editor that runs a deep check at the moment, if any */
+let activeView: EditorView|undefined
+
+ipcRenderer.on('logic-check-progress', (event, progress: { part: number, total: number }) => {
+  if (activeView?.state.field(logicCheckState, false)?.running === true) {
+    activeView.dispatch({ effects: updateLogicState.of({ progress }) })
+  }
+})
+
+export function cancelLogicCheck (): void {
+  ipcRenderer.invoke('application', { command: 'cancel-logic-check' }).catch(err => console.error(err))
+}
+
 export type LogicCheckScope = 'selection'|'section'|'document'
 
 /**
@@ -229,7 +244,7 @@ export function getScopeRange (state: EditorState, scope: LogicCheckScope): { fr
 }
 
 /**
- * Sends the text in the given scope to Claude and shows what it finds.
+ * Runs the deep check on the given scope and shows what it finds.
  *
  * @param   {EditorView}       view   The editor
  * @param   {LogicCheckScope}  scope  What to check
@@ -242,7 +257,8 @@ export async function runDeepLogicCheck (view: EditorView, scope: LogicCheckScop
   }
 
   const path = view.state.field(configField).metadata.path
-  view.dispatch({ effects: updateLogicState.of({ running: true, lastResult: undefined }) })
+  activeView = view
+  view.dispatch({ effects: updateLogicState.of({ running: true, progress: undefined, lastResult: undefined }) })
 
   let response: LogicCheckResponse
   try {
@@ -288,6 +304,10 @@ export async function runDeepLogicCheck (view: EditorView, scope: LogicCheckScop
     message += ` (${trans('%s could not be placed in the text', String(lost))})`
   }
 
+  if (response.skippedParts > 0) {
+    message += ` (${trans('%s part(s) of the text could not be checked', String(response.skippedParts))})`
+  }
+
   if (view.state.field(configField).metadata.path !== path) {
     return
   }
@@ -300,8 +320,8 @@ export async function runDeepLogicCheck (view: EditorView, scope: LogicCheckScop
 }
 
 /**
- * Asks Claude to map the arguments in the given scope. The map is saved as a
- * new note next to the current file, which is then opened.
+ * Maps the arguments in the given scope. The map is saved as a new
+ * note next to the current file, which is then opened.
  *
  * @param   {EditorView}       view   The editor
  * @param   {LogicCheckScope}  scope  What to map
@@ -315,7 +335,8 @@ export async function createArgumentMap (view: EditorView, scope: LogicCheckScop
 
   const sourcePath = view.state.field(configField).metadata.path
   const { windowId, leafId } = view.state.facet(editorMetadataFacet)
-  view.dispatch({ effects: updateLogicState.of({ running: true, lastResult: undefined }) })
+  activeView = view
+  view.dispatch({ effects: updateLogicState.of({ running: true, progress: undefined, lastResult: undefined }) })
 
   let response: ArgumentMapResponse
   try {

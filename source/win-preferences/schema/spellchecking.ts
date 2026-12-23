@@ -20,7 +20,7 @@ import type { ConfigOptions } from 'source/app/service-providers/config/get-conf
 
 const ipcRenderer = window.ipc
 
-export function getSpellcheckingFields (config: ConfigOptions): PreferencesFieldset[] {
+export function getSpellcheckingFields (config: ConfigOptions, ollamaModels: string[]): PreferencesFieldset[] {
   return [
     {
       title: trans('Spellchecking'),
@@ -90,18 +90,39 @@ export function getSpellcheckingFields (config: ConfigOptions): PreferencesField
         {
           type: 'form-text',
           display: 'sub-heading',
-          contents: trans('Deep check with Claude')
+          contents: trans('Deep check and argument maps')
         },
         {
           type: 'form-text',
           display: 'info',
-          contents: trans('The deep check reads whole arguments and can also outline and map them. It only runs when you start it from the statusbar or the context menu, and it sends the text you choose to Anthropic. It requires an API key from platform.claude.com and is billed to that account.')
+          contents: trans('The deep check reads whole arguments and can also outline and map them. It only runs when you start it from the statusbar or the context menu.')
+        },
+        {
+          type: 'radio',
+          label: trans('AI model'),
+          options: {
+            ollama: trans('On this computer, with Ollama (free, your text stays here)'),
+            claude: trans('Claude (usually more accurate, paid, sends the chosen text to Anthropic)')
+          },
+          model: 'editor.lint.logic.provider'
+        },
+        {
+          type: 'select',
+          label: trans('Ollama model'),
+          model: 'editor.lint.logic.ollamaModel',
+          options: {
+            '': trans('Most recently added'),
+            // Keep showing the chosen model if Ollama is not running
+            ...Object.fromEntries([ config.editor.lint.logic.ollamaModel, ...ollamaModels ].filter(m => m !== '').map(m => [ m, m ]))
+          },
+          disabled: config.editor.lint.logic.provider !== 'ollama'
         },
         {
           type: 'text',
-          label: trans('Claude API key'),
+          label: trans('Claude API key (from platform.claude.com)'),
           model: 'editor.lint.logic.apiKey',
           placeholder: 'sk-ant-…',
+          disabled: config.editor.lint.logic.provider !== 'claude',
           reset: true
         },
         { type: 'separator' },

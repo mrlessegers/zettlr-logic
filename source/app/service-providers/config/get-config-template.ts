@@ -199,6 +199,8 @@ export interface ConfigOptions {
       logic: {
         active: boolean
         ignoredRules: LogicIgnoredRuleEntry[]
+        provider: 'ollama'|'claude'
+        ollamaModel: string
         apiKey: string
       }
     }
@@ -438,6 +440,8 @@ export function getConfigTemplate (): ConfigOptions {
         logic: {
           active: true, // Offline rules that run while typing
           ignoredRules: [], // Offline rules the user has turned off
+          provider: 'ollama', // Which AI runs the deep check
+          ollamaModel: '', // Empty means the most recently added model
           apiKey: '' // Claude API key for the deep check
         }
       },

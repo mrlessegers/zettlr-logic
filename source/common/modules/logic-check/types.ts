@@ -43,7 +43,7 @@ export interface LogicCheckRequest {
   text: string
 }
 
-export type LogicCheckResponse = { ok: true, findings: LogicFinding[] } | { ok: false, error: string }
+export type LogicCheckResponse = { ok: true, findings: LogicFinding[], skippedParts: number } | { ok: false, error: string }
 
 /**
  * A live rule the user has turned off

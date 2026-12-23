@@ -105,6 +105,8 @@ const userDictionaryContents = ref<string[]>([])
 const availableDictionaries = ref<Array<{ selected: boolean, value: string, key: string }>>([])
 // Will be populated afterwards, contains the available languages
 const appLangOptions = ref<Record<string, string>>({})
+// Will be populated afterwards, contains the installed Ollama models
+const ollamaModels = ref<string[]>([])
 
 // This will return the full object
 const config = computed(() => configStore.config)
@@ -145,7 +147,7 @@ const fieldsets = computed<Fieldset[]>(() => {
     ...getImportExportFields(),
     ...getShortcutFields(configStore.config),
     ...getSnippetsFields(),
-    ...getSpellcheckingFields(configStore.config),
+    ...getSpellcheckingFields(configStore.config, ollamaModels.value),
     ...getZettelkastenFields(configStore.config)
   ]
 })
@@ -292,6 +294,9 @@ watch(currentGroup, () => {
 onMounted(() => {
   setTitle()
   populateDynamicValues()
+  ipcRenderer.invoke('application', { command: 'list-ollama-models' })
+    .then((models: string[]) => { ollamaModels.value = models })
+    .catch(err => console.error(err))
   if (location.hash !== '') {
     const groupId = parseInt(location.hash.substring(1), 10)
     if (Object.values(PreferencesGroups).includes(groupId)) {

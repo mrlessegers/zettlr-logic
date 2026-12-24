@@ -11,6 +11,7 @@ import { tmpdir } from 'os'
 import path from 'path'
 
 const PORT = 9333
+const DEADLINE = Date.now() + 120_000
 const [ executable, ...extraArgs ] = process.argv.slice(2)
 const { version } = JSON.parse(readFileSync('package.json', 'utf-8'))
 
@@ -25,34 +26,51 @@ let log = ''
 app.stdout.on('data', data => { log += String(data) })
 app.stderr.on('data', data => { log += String(data) })
 
-/** Evaluates an expression in a page */
+/**
+ * Evaluates an expression in a page. A page that is still loading may never
+ * answer, so this gives up after a few seconds to let the caller try again.
+ */
 async function evaluate (url, expression) {
   const socket = new WebSocket(url)
+  let timer
+  const timeout = new Promise((_resolve, reject) => {
+    timer = setTimeout(() => reject(new Error(`No answer from ${url}`)), 5000)
+  })
+  try {
+    return await Promise.race([ timeout, request(socket, expression) ])
+  } finally {
+    clearTimeout(timer)
+    socket.close()
+  }
+}
+
+/** Sends an expression to a page and resolves with its value */
+async function request (socket, expression) {
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject })
   const answer = new Promise(resolve => { socket.onmessage = event => resolve(JSON.parse(event.data)) })
   socket.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression, returnByValue: true } }))
   const { result } = await answer
-  socket.close()
   return result.result.value
 }
 
 const marks = []
-for (let i = 0; i < 60 && marks.length === 0; i++) {
+let lastError
+while (Date.now() < DEADLINE && marks.length === 0) {
   await new Promise(resolve => setTimeout(resolve, 1000))
   try {
-    const targets = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()
+    const targets = await (await fetch(`http://127.0.0.1:${PORT}/json`, { signal: AbortSignal.timeout(5000) })).json()
     for (const target of targets.filter(t => t.type === 'page')) {
       const found = await evaluate(target.webSocketDebuggerUrl, "[...document.querySelectorAll('.cm-lintRange-info')].map(e => e.textContent)")
       marks.push(...(found ?? []))
     }
-  } catch (_err) {
-    // Not ready yet
+  } catch (err) {
+    lastError = err // Not ready yet
   }
 }
 
 app.kill()
 if (!marks.includes('Everyone knows')) {
-  console.error('The logic checker did not mark the sample.', marks, log)
+  console.error('The logic checker did not mark the sample.', marks, lastError, log)
   process.exit(1)
 }
 console.log('App started, and the logic checker marked:', marks)

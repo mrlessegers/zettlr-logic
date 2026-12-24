@@ -280,12 +280,20 @@ interface ThemeField extends BasicInfo {
   options: Record<string, ThemeDescriptor>
 }
 
+interface FontField extends BasicInfo {
+  type: 'font'
+  /**
+   * What to call the choice of not selecting any font
+   */
+  defaultLabel: string
+}
+
 /**
  * Fields that can occur within the form field list
  */
 export type FormField = Separator|FormText|FormButton|TextField|NumberField|
 TimeField|ColorField|FileField|CheckboxField|RadioField|SelectField|ListField|
-TokenField|SliderField|ThemeField|ShortcutField
+TokenField|SliderField|ThemeField|FontField|ShortcutField
 
 /**
  * Fields that can only occur within the title area of a fieldset

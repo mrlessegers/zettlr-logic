@@ -58,6 +58,7 @@ jobs:
           codesign --force --deep --sign - "$APP"
           codesign --verify --deep --strict "$APP"
       - name: Start the app
+        timeout-minutes: 5
         if: matrix.arch == 'arm64'
         run: node scripts/smoke-test.mjs out/Zettlr-darwin-arm64/Zettlr.app/Contents/MacOS/Zettlr
       - name: Create disk image
@@ -88,6 +89,7 @@ jobs:
       - run: choco install unzip -y --no-progress
       - run: yarn package:win-x64
       - name: Start the app
+        timeout-minutes: 5
         run: node scripts/smoke-test.mjs out/Zettlr-win32-x64/Zettlr.exe
       - run: yarn release:win-x64
       - run: mv release/Zettlr-*-x64.exe release/Zettlr-logic-windows-x64.exe

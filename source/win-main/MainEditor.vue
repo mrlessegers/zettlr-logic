@@ -4,7 +4,7 @@
     class="main-editor-wrapper"
     role="region"
     v-bind:aria-label="`Markdown Editor: Currently editing file ${pathBasename(props.file.path)}`"
-    v-bind:style="{ 'font-size': `${fontSize}px` }"
+    v-bind:style="{ 'font-size': `${fontSize}px`, ...fontVariables }"
     v-bind:class="{
       'code-file': !isMarkdown,
       fullscreen: distractionFree
@@ -54,6 +54,7 @@ import type { FileContentSearchResult } from 'source/app/service-providers/searc
 import type { CustomEditorShortcut } from 'source/common/modules/markdown-editor/keymaps/shortcuts'
 import type { CitationRecord } from 'source/common/modules/markdown-editor/autocomplete/citations'
 import type { FileRecord } from 'source/common/modules/markdown-editor/autocomplete/files'
+import { getFontStack } from '@common/util/editor-fonts'
 import getDocumentTitle from './util/get-document-title'
 
 const ipcRenderer = window.ipc
@@ -223,6 +224,19 @@ const mainEditorWrapper = ref<HTMLDivElement|null>(null)
 const useH1 = computed<boolean>(() => configStore.config.fileNameDisplay.includes('heading'))
 const useTitle = computed<boolean>(() => configStore.config.fileNameDisplay.includes('title'))
 const fontSize = computed<number>(() => configStore.config.editor.fontSize)
+// The user's fonts take precedence over the theme's fonts (see theme/editor.ts).
+// Code files are not affected.
+const fontVariables = computed<Record<string, string|undefined>>(() => {
+  if (!isMarkdown.value) {
+    return {}
+  }
+
+  const { textFont, headingFont } = configStore.config.display
+  return {
+    '--zettlr-user-text-font': getFontStack(textFont),
+    '--zettlr-user-heading-font': getFontStack(headingFont)
+  }
+})
 const globalSearchResults = computed(() => windowStateStore.searchResults)
 const snippets = computed(() => windowStateStore.snippets)
 const tags = computed(() => tagStore.tags)

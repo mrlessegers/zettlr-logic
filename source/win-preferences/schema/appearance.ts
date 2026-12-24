@@ -126,6 +126,32 @@ export function getAppearanceFields (config: ConfigOptions): PreferencesFieldset
       ]
     },
     {
+      title: trans('Editor fonts'),
+      infoString: trans('Select the fonts for writing. They only change how the editor looks, not your exported files.'),
+      group: PreferencesGroups.Appearance,
+      fields: [
+        { type: 'separator' },
+        {
+          type: 'style-group',
+          style: 'columns',
+          fields: [
+            {
+              type: 'font',
+              label: trans('Text'),
+              model: 'display.textFont',
+              defaultLabel: trans('Theme default')
+            },
+            {
+              type: 'font',
+              label: trans('Headings'),
+              model: 'display.headingFont',
+              defaultLabel: trans('Same as text')
+            }
+          ]
+        }
+      ]
+    },
+    {
       title: trans('Toolbar buttons'),
       infoString: trans('Select which buttons should be shown on the toolbar. Some buttons cannot be hidden.'),
       group: PreferencesGroups.Appearance,

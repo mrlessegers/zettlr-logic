@@ -162,6 +162,16 @@
     v-bind:name="props.field.model"
     v-on:update:model-value="emit('update:modelValue', $event)"
   ></ThemeInput>
+  <FontInput
+    v-else-if="props.field.type === 'font'"
+    v-bind:model-value="model"
+    v-bind:default-label="props.field.defaultLabel"
+    v-bind:label="props.field.label"
+    v-bind:name="props.field.model"
+    v-bind:inline="props.field.inline"
+    v-bind:disabled="props.field.disabled"
+    v-on:update:model-value="emit('update:modelValue', $event)"
+  ></FontInput>
   <ShortcutCaptureControl
     v-else-if="props.field.type === 'shortcut'"
     v-bind:model-value="model"
@@ -190,6 +200,7 @@ import SliderInput from './elements/SliderControl.vue'
 import ListControl from './elements/ListControl.vue'
 import TokenInput from './elements/TokenList.vue'
 import ThemeInput from './elements/ThemeSelector.vue'
+import FontInput from './elements/FontSelector.vue'
 import ShortcutCaptureControl from './elements/ShortcutCaptureControl.vue'
 
 /**

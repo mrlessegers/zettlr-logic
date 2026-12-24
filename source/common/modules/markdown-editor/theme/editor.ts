@@ -227,9 +227,14 @@ export const defaultDark = EditorView.theme({
   '&': defaultVarsDark
 }, { dark: true })
 
+// Users can override the theme's font for the text and for the headings in the
+// preferences. The main editor sets these variables only if they did so.
+const textFont = 'var(--zettlr-user-text-font, var(--zettlr-editor-font))'
+const headingFont = `var(--zettlr-user-heading-font, ${textFont})`
+
 export const editorTheme = EditorView.baseTheme({
   '.cm-scroller': {
-    font: 'var(--zettlr-editor-font-size) var(--zettlr-editor-font)',
+    font: 'var(--zettlr-editor-font-size) ' + textFont,
     lineHeight: 'var(--zettlr-editor-line-height)',
     color: 'var(--zettlr-editor-scroller-color)',
     backgroundColor: 'var(--zettlr-editor-scroller-bg)',
@@ -314,7 +319,7 @@ export const editorTheme = EditorView.baseTheme({
     color: 'var(--zettlr-editor-secondary-color)',
   },
   '.cm-citation-locator': {
-    font: 'var(--zettlr-editor-emphasis-style) var(--zettlr-editor-font-size) var(--zettlr-editor-font)',
+    font: 'var(--zettlr-editor-emphasis-style) var(--zettlr-editor-font-size) ' + textFont,
     textDecoration: 'var(--zettlr-editor-line-decoration)'
   },
   '.cm-citation-suppress-author-flag': {
@@ -359,7 +364,7 @@ export const editorTheme = EditorView.baseTheme({
     textDecorationThickness: '2px'
   },
   '.cm-hr':  {
-    font: 'var(--zettlr-editor-strong-style) var(--zettlr-editor-font-size) var(--zettlr-editor-font)',
+    font: 'var(--zettlr-editor-strong-style) var(--zettlr-editor-font-size) ' + textFont,
     color: 'var(--zettlr-editor-primary-color)',
   },
   '.cm-info-string': {
@@ -413,28 +418,28 @@ export const editorTheme = EditorView.baseTheme({
   },
   // Don't increase font-size within blockquotes
   '.cm-line:has(:not(.cm-quote).cm-header-1)': {
-    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-1-size) var(--zettlr-editor-font)',
+    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-1-size) ' + headingFont,
     // TODO: find a better way to override the `cm-code-mark` styling above
     '--zettlr-editor-code-style': 'var(--zettlr-editor-header-style)',
   },
   '.cm-line:has(:not(.cm-quote).cm-header-2)': {
-    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-2-size) var(--zettlr-editor-font)',
+    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-2-size) ' + headingFont,
     '--zettlr-editor-code-style': 'var(--zettlr-editor-header-style)',
   },
   '.cm-line:has(:not(.cm-quote).cm-header-3)': {
-    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-3-size) var(--zettlr-editor-font)',
+    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-3-size) ' + headingFont,
     '--zettlr-editor-code-style': 'var(--zettlr-editor-header-style)',
   },
   '.cm-line:has(:not(.cm-quote).cm-header-4)': {
-    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-4-size) var(--zettlr-editor-font)',
+    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-4-size) ' + headingFont,
     '--zettlr-editor-code-style': 'var(--zettlr-editor-header-style)',
   },
   '.cm-line:has(:not(.cm-quote).cm-header-5)': {
-    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-5-size) var(--zettlr-editor-font)',
+    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-5-size) ' + headingFont,
     '--zettlr-editor-code-style': 'var(--zettlr-editor-header-style)',
   },
   '.cm-line:has(:not(.cm-quote).cm-header-6)': {
-    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-6-size) var(--zettlr-editor-font)',
+    font: 'var(--zettlr-editor-header-style) var(--zettlr-editor-header-6-size) ' + headingFont,
     '--zettlr-editor-code-style': 'var(--zettlr-editor-header-style)',
   },
   // Admonitions (generic styles)

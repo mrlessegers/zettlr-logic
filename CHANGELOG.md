@@ -2,6 +2,8 @@
 
 ## GUI and Functionality
 
+* Added dropdowns for the text and heading fonts of the editor to the appearance
+  preferences.
 * The "save changes" dialog that appears when quitting the app with unsaved
   documents now lists up to five modified documents to give you a better idea of
   which files you will discard all changes to, or save changes from (#6558;

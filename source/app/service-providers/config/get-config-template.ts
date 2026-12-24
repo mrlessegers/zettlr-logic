@@ -216,6 +216,8 @@ export interface ConfigOptions {
   }
   display: {
     theme: MarkdownTheme
+    textFont: string // Name from EDITOR_FONTS; empty = the theme's font
+    headingFont: string // Name from EDITOR_FONTS; empty = same as the text
     hideToolbarInDistractionFree: boolean
     markdownFileExtensions: boolean
     previewModeShowSyntaxWhenCursorIsAdjacent: boolean
@@ -514,6 +516,8 @@ export function getConfigTemplate (): ConfigOptions {
     },
     display: {
       theme: 'berlin', // The theme, can be berlin|frankfurt|bielefeld|karl-marx-stadt|bordeaux
+      textFont: '',
+      headingFont: '',
       hideToolbarInDistractionFree: false,
       markdownFileExtensions: false,
       previewModeShowSyntaxWhenCursorIsAdjacent: true,

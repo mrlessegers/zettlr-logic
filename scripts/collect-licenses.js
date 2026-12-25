@@ -6,6 +6,7 @@
  * USAGE: node scripts/collect-licenses.js
  */
 
+const { execFileSync } = require('child_process')
 const fs = require('fs')
 const path = require('path')
 
@@ -120,9 +121,14 @@ function collectLicenses () {
     )
   }
 
-  const electron = path.join(ROOT, 'node_modules/electron/dist')
+  const electron = path.join(ROOT, 'node_modules/electron')
+  const chromiumLicenses = path.join(electron, 'dist/LICENSES.chromium.html')
+  if (!fs.existsSync(chromiumLicenses)) {
+    // Electron does not download its files before the first use
+    execFileSync(process.execPath, [path.join(electron, 'install.js')], { stdio: 'inherit' })
+  }
   fs.copyFileSync(path.join(electron, 'LICENSE'), path.join(TARGET, 'electron.txt'))
-  fs.copyFileSync(path.join(electron, 'LICENSES.chromium.html'), path.join(TARGET, 'chromium.html'))
+  fs.copyFileSync(chromiumLicenses, path.join(TARGET, 'chromium.html'))
 }
 
 module.exports = { collectLicenses }

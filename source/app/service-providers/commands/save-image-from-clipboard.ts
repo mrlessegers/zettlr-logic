@@ -13,6 +13,7 @@
  */
 
 import ZettlrCommand from './zettlr-command'
+import { findEnclosingBlog } from './blog'
 import { trans } from '@common/i18n-main'
 import sanitize from 'sanitize-filename'
 import path from 'path'
@@ -51,7 +52,11 @@ export default class SaveImage extends ZettlrCommand {
    */
   async run (evt: string, arg: SaveImageFromClipboardAPI): Promise<string|undefined> {
     const defaultPath = this._app.config.get().editor.defaultSaveImagePath
-    const startPath = path.resolve(arg.basePath, defaultPath)
+    // Blogs can only show images from their own folder for these
+    const blog = defaultPath === '' ? findEnclosingBlog(arg.basePath) : undefined
+    const startPath = blog !== undefined
+      ? path.join(blog, 'assets', 'img')
+      : path.resolve(arg.basePath, defaultPath)
     let image = nativeImage.createFromDataURL(arg.imageData)
 
     // When the user takes a screenshot into the clipboard and pastes that, the

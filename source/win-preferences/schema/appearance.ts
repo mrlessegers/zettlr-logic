@@ -175,6 +175,16 @@ export function getAppearanceFields (config: ConfigOptions): PreferencesFieldset
         },
         {
           type: 'checkbox',
+          label: trans('Display "Blog post" button'),
+          model: 'displayToolbarButtons.showBlogPostButton'
+        },
+        {
+          type: 'checkbox',
+          label: trans('Display "Publish" button'),
+          model: 'displayToolbarButtons.showPublishButton'
+        },
+        {
+          type: 'checkbox',
           label: trans('Display "Previous file" button'),
           model: 'displayToolbarButtons.showPreviousFileButton'
         },

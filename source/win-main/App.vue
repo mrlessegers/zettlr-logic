@@ -82,6 +82,23 @@
     v-bind:file-path="activeFile.path"
     v-on:close="showExportPopover = false"
   ></PopoverExport>
+  <PopoverPublish
+    v-if="showPublishPopover && publishButton !== null"
+    v-bind:target="publishButton"
+    v-bind:file-path="activeFile?.path"
+    v-bind:window-id="windowId"
+    v-bind:leaf-id="lastLeafId"
+    v-on:close="showPublishPopover = false"
+  ></PopoverPublish>
+  <PopoverBlogPost
+    v-if="showBlogPostPopover && blogPostButton !== null"
+    v-bind:target="blogPostButton"
+    v-bind:file-path="activeFile?.path"
+    v-bind:start-new="startNewBlogPost"
+    v-bind:window-id="windowId"
+    v-bind:leaf-id="lastLeafId"
+    v-on:close="showBlogPostPopover = false"
+  ></PopoverBlogPost>
   <PopoverStats
     v-if="showStatsPopover && statsButton !== null"
     v-bind:target="statsButton"
@@ -153,6 +170,8 @@ import SplitView from '../common/vue/window/SplitView.vue'
 import GlobalSearch from './GlobalSearch.vue'
 import PopoverExport from './PopoverExport.vue'
 import PopoverStats from './PopoverStats.vue'
+import PopoverPublish from './PopoverPublish.vue'
+import PopoverBlogPost from './PopoverBlogPost.vue'
 import PopoverTags from './PopoverTags.vue'
 import PopoverPomodoro from './PopoverPomodoro.vue'
 import PopoverTable from './PopoverTable.vue'
@@ -229,6 +248,11 @@ onBeforeMount(() => {
 // Popover targets
 const exportButton = ref<HTMLElement|null>(null)
 const showExportPopover = ref<boolean>(false)
+const publishButton = ref<HTMLElement|null>(null)
+const showPublishPopover = ref<boolean>(false)
+const blogPostButton = ref<HTMLElement|null>(null)
+const showBlogPostPopover = ref<boolean>(false)
+const startNewBlogPost = ref<boolean>(false)
 const statsButton = ref<HTMLElement|null>(null)
 const showStatsPopover = ref<boolean>(false)
 const tagsButton = ref<HTMLElement|null>(null)
@@ -483,6 +507,13 @@ const toolbarControls = computed<ToolbarControl[]>(() => {
     },
     {
       type: 'button',
+      id: 'blog-post',
+      title: trans('Blog post…'),
+      icon: 'note',
+      visible: getToolbarButtonDisplay('showBlogPostButton')
+    },
+    {
+      type: 'button',
       id: 'previous-file',
       title: trans('Previous file'),
       icon: 'arrow',
@@ -507,6 +538,15 @@ const toolbarControls = computed<ToolbarControl[]>(() => {
       id: 'export',
       title: trans('Export current file'),
       icon: 'export'
+    },
+    {
+      type: 'button',
+      id: 'publish',
+      title: trans('Publish'),
+      icon: 'upload-cloud',
+      showLabel: true,
+      buttonText: trans('Publish'),
+      visible: getToolbarButtonDisplay('showPublishButton')
     },
     {
       type: 'spacer',
@@ -725,6 +765,10 @@ onMounted(() => {
       mainSplitViewVisibleComponent.value = 'fileManager'
     } else if (shortcut === 'export') {
       showExportPopover.value = true
+    } else if (shortcut === 'publish') {
+      togglePublishPopover(true)
+    } else if (shortcut === 'new-blog-post') {
+      toggleBlogPostPopover(true, true)
     } else if (shortcut === 'print') {
       if (activeFile.value !== undefined) {
         ipcRenderer.invoke('application', { command: 'print', payload: activeFile.value.path })
@@ -886,6 +930,19 @@ function toggleFileList (): void {
   fileManagerSplitComponent.value?.toggleFileList()
 }
 
+function togglePublishPopover (show: boolean): void {
+  // The user can hide this button, so it may not have been there on startup.
+  // The menu item then uses the export button, which is always there.
+  publishButton.value = document.querySelector('#toolbar-publish') ?? document.querySelector('#toolbar-export')
+  showPublishPopover.value = show
+}
+
+function toggleBlogPostPopover (show: boolean, startNew: boolean): void {
+  blogPostButton.value = document.querySelector('#toolbar-blog-post') ?? document.querySelector('#toolbar-export')
+  startNewBlogPost.value = startNew
+  showBlogPostPopover.value = show
+}
+
 function handleClick (clickedID?: string): void {
   if (clickedID === 'root-open-workspaces') {
     ipcRenderer.invoke('application', { command: 'root-open-workspaces' })
@@ -914,6 +971,10 @@ function handleClick (clickedID?: string): void {
     } as DocumentManagerIPCAPI).catch(err => console.error(err))
   } else if (clickedID === 'export') {
     showExportPopover.value = !showExportPopover.value
+  } else if (clickedID === 'publish') {
+    togglePublishPopover(!showPublishPopover.value)
+  } else if (clickedID === 'blog-post') {
+    toggleBlogPostPopover(!showBlogPostPopover.value, false)
   } else if (clickedID === 'show-stats') {
     // The user wants to display the stats
     showStatsPopover.value = !showStatsPopover.value

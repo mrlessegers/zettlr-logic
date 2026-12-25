@@ -2,6 +2,12 @@
 
 ## GUI and Functionality
 
+* Added a "Publish" button that commits the current document and sends it to
+  GitHub. Drafts of a Jekyll blog become posts, and images are sent along.
+* Added a "Blog post" button to start a draft for a Jekyll blog, and to edit the
+  details in the header of a post.
+* Images pasted into a blog post are now saved to the blog's `assets/img` folder,
+  unless a default folder is set.
 * Added dropdowns for the text and heading fonts of the editor to the appearance
   preferences.
 * The "save changes" dialog that appears when quitting the app with unsaved

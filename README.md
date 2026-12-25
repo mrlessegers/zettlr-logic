@@ -1,4 +1,153 @@
-> This is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr) (GPL-3.0). It adds a logic and fallacy checker, argument maps, and buttons to write and publish blog posts through GitHub. It is not an official Zettlr release. The Mac and Windows installers are on the [Releases page](https://github.com/mrlessegers/zettlr-logic/releases/latest).
+# Zettlr with logic checker and blog publishing
+
+This is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr), a free
+writing app for Markdown with citations and Word export. It is **not an official
+Zettlr release**. This version adds:
+
+- **[Logic and fallacy checker](#check-your-arguments):** marks weak reasoning
+  while you write.
+- **[Deep check and argument maps](#deep-check-and-argument-maps):** an AI model
+  on your own computer looks for gaps, or lays out your argument.
+- **[Blog posts](#write-a-blog-post):** a form to start a post or edit its details.
+- **[Publish button](#publish):** sends your writing to GitHub in one step.
+- **[Font menus](#choose-your-fonts):** separate fonts for text and headings.
+
+The guide below covers these additions. For everything else, see the
+[official Zettlr documentation](https://docs.zettlr.com/).
+
+## Install
+
+Download the file for your computer from the
+[Releases page](https://github.com/mrlessegers/zettlr-logic/releases/latest):
+
+| Computer | File |
+| --- | --- |
+| Mac with an Apple chip (M1 or newer) | `Zettlr-logic-mac-arm64.dmg` |
+| Mac with an Intel chip | `Zettlr-logic-mac-x64.dmg` |
+| Windows | `Zettlr-logic-windows-x64.exe` |
+
+**Mac:** Open the file and drag Zettlr to Applications. macOS blocks the first
+start, because the app is not signed with a paid certificate. Go to System
+Settings → Privacy & Security, and click **Open Anyway**.
+
+**Windows:** Run the file. If a blue warning appears, click **More info**, then
+**Run anyway**.
+
+This version replaces an official Zettlr on the same computer, and it does not
+update itself. To update, download the newest release and install it again.
+
+Then click **Open workspace…** in the toolbar, and choose the folder with your
+writing.
+
+## Check your arguments
+
+The checker works right away and offline. It underlines wording that often signals
+a problem, such as "everyone knows" or a correlation presented as a cause. Point
+at an underlined passage to read why, then choose **Dismiss** or **Turn off this
+check**.
+
+![The checker explains a marked sentence](/resources/screenshots/logic_checker.png)
+
+It uses 12 fixed rules, which match phrases and do not understand your argument.
+Treat each mark as a question, not as proof of an error. To switch the checker
+off, or to turn single rules on again, go to Preferences → Spellchecking → Logic
+and fallacies.
+
+## Deep check and argument maps
+
+These need an AI model. The free choice runs on your computer, so your text stays
+there:
+
+1. Install [Ollama](https://ollama.com/download) and open it.
+2. Download a model. For example, enter `ollama pull qwen3.5:4b` in a terminal.
+   Larger models find more, but need more memory.
+3. In Zettlr, go to Preferences → Spellchecking → Logic and fallacies, and choose
+   your model. Without a choice, Zettlr uses the newest one.
+
+You can choose Claude there instead. This needs a paid API key, and sends the text
+you check to Anthropic.
+
+To use them, click **Logic: Check** at the bottom of the window. You can check or
+map a selection, a section, or the whole document.
+
+- **Check logic** marks conclusions that do not follow, missing premises,
+  contradictions, and unsupported claims.
+- **Map arguments** saves a new note next to your document, with an outline and a
+  diagram of claims, reasons, evidence, objections, and gaps. Obsidian can show
+  it too.
+
+![An argument map](/resources/screenshots/argument_map.png)
+
+AI models miss problems and raise false alarms, small ones especially.
+
+## Set up publishing
+
+Skip this if you only write on your computer. Publishing needs a folder that is
+connected to a GitHub repository, and Git signed in to GitHub:
+
+1. Install Git. On a Mac, enter `git --version` in Terminal and accept the
+   installation. On Windows, install [Git for Windows](https://git-scm.com/download/win).
+2. Install [GitHub CLI](https://cli.github.com). Enter `gh auth login` in a
+   terminal and follow the steps, then enter `gh auth setup-git`. Signing in to
+   GitHub Desktop is not enough.
+3. Tell Git your name and email, if you have not used it before:
+
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   ```
+
+4. Clone your repository, for example with
+   [GitHub Desktop](https://desktop.github.com), and open its folder in Zettlr.
+5. Restart Zettlr if it was open while you installed Git.
+
+## Write a blog post
+
+This works with [Jekyll](https://jekyllrb.com) blogs, whose folder contains
+`_config.yml` and `_posts`.
+
+1. Click the pencil icon in the toolbar, or choose File → New file… → Blog post….
+2. Fill in the title, date, categories, and thumbnail. There are optional fields
+   for a Filipino title and caption, which your blog's theme must support.
+3. Click **Create draft**. The draft is saved in `_drafts`, so it is not on your
+   website yet.
+
+With a post open, the same icon changes its details. If your blog has a template
+at `_templates/new-post.md`, new posts use it. Images you paste go to `assets/img`,
+unless you set another folder in the preferences.
+
+## Publish
+
+Open the document and click **Publish** in the toolbar.
+
+| Button | What it does |
+| --- | --- |
+| **Publish post** | Moves a draft to `_posts` and puts it on your website |
+| **Publish changes** | Updates a post or page that is already public |
+| **Save draft to GitHub, not public** | Backs up a draft without publishing it |
+| **Send to GitHub** | Sends any other document that is not part of a blog |
+| **Get newest version from GitHub** | Brings in changes from your other devices |
+
+- Zettlr sends the open document and the images it uses. Other changed files stay
+  on your computer, unless you tick them.
+- A draft gets today's date when you publish it, unless you untick this.
+- If the same lines were changed on GitHub, Zettlr stops and overwrites nothing.
+- "Not public" means not on your website. If your repository is public, everyone
+  can read its drafts on GitHub.
+
+**If it does not work:** your text is still saved on your computer, and Zettlr says
+what to do. The most common cause is the sign-in, so repeat step 2 of
+[Set up publishing](#set-up-publishing).
+
+## Choose your fonts
+
+Go to Preferences → Appearance → Editor fonts. This only changes how the editor
+looks, not your Word or PDF files.
+
+***
+
+*The rest of this page is the original Zettlr README. Its download links lead to
+the official version, without the additions above.*
 
 <h1 align="center">
   <a href="https://github.com/Zettlr/Zettlr">

@@ -1327,6 +1327,18 @@ current contents from the editor somewhere else, and restart the application.`
     this.broadcastEvent(DP_EVENTS.FILE_REMOTELY_CHANGED, { filePath })
   }
 
+  /**
+   * Loads a file from disk again after the app has changed it there. Does
+   * nothing if the file is not open.
+   *
+   * @param {string} filePath The file in question
+   */
+  public async reloadFile (filePath: string): Promise<void> {
+    if (this.documents.some(doc => doc.filePath === filePath)) {
+      await this.notifyRemoteChange(filePath)
+    }
+  }
+
   public sortOpenFiles (windowId: string, leafId: string, newOrder: string[]): void {
     const leaf = this._windows[windowId].findLeaf(leafId)
     if (leaf === undefined) {

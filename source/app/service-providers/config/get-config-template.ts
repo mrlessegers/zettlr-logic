@@ -283,6 +283,8 @@ export interface ConfigOptions {
   displayToolbarButtons: {
     showOpenPreferencesButton: boolean
     showNewFileButton: boolean
+    showBlogPostButton: boolean
+    showPublishButton: boolean
     showPreviousFileButton: boolean
     showNextFileButton: boolean
     showPandocDivSpanButton: boolean
@@ -567,6 +569,8 @@ export function getConfigTemplate (): ConfigOptions {
     displayToolbarButtons: {
       showOpenPreferencesButton: true,
       showNewFileButton: true,
+      showBlogPostButton: true,
+      showPublishButton: true,
       showPreviousFileButton: true,
       showNextFileButton: true,
       showPandocDivSpanButton: true,

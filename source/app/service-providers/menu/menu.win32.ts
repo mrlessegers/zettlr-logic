@@ -120,6 +120,13 @@ export default function getMenu (
               }
             },
             {
+              id: 'menu.new_blog_post',
+              label: trans('Blog post…'),
+              click: function (_menuitem, focusedWindow) {
+                (focusedWindow as BrowserWindow|undefined)?.webContents.send('shortcut', 'new-blog-post')
+              }
+            },
+            {
               id: 'menu.new_tex_file',
               label: 'TeX',
               click: function (_menuitem, _focusedWindow) {
@@ -219,6 +226,13 @@ export default function getMenu (
           click: function (_menuItem, _focusedWindow) {
             commands.run('import-files', undefined)
               .catch(e => logger.error('[Menu Provider] Cannot import files', e))
+          }
+        },
+        {
+          id: 'menu.publish',
+          label: trans('Publish…'),
+          click: function (_menuitem, focusedWindow) {
+            (focusedWindow as BrowserWindow|undefined)?.webContents.send('shortcut', 'publish')
           }
         },
         {

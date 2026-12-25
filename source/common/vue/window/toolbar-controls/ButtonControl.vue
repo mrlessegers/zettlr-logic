@@ -11,9 +11,7 @@
         v-bind:direction="control.direction"
         v-bind:badge="control.badge"
       ></cds-icon>
-      <template v-if="buttonText !== undefined">
-        {{ buttonText }}
-      </template>
+      <span v-if="buttonText !== undefined" class="button-text">{{ buttonText }}</span>
     </button>
     <span v-if="showLabel === true" class="toolbar-label">{{ labelWithFallback }}</span>
   </div>
@@ -65,4 +63,5 @@ const labelWithFallback = computed<string>(() => {
 </script>
 
 <style lang="css" scoped>
+.button-text { margin-left: 5px; }
 </style>

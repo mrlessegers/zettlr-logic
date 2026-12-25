@@ -13,6 +13,7 @@
  * END HEADER
  */
 
+import Blog from './blog'
 import DirDelete from './dir-delete'
 import DirNewProject from './dir-new-project'
 import DirNew from './dir-new'
@@ -57,6 +58,7 @@ import WorkspaceSort from './ws-sort'
 import { fileUrlToPath } from 'source/app/util/file-url-to-path'
 
 export const commands = [
+  Blog,
   DirDelete,
   DirNewProject,
   DirNew,

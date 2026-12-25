@@ -1,4 +1,4 @@
-> This is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr) (GPL-3.0). It adds a logic and fallacy checker and argument maps. It is not an official Zettlr release. The Mac and Windows installers are on the [Releases page](https://github.com/mrlessegers/zettlr-logic/releases/latest).
+> This is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr) (GPL-3.0). It adds a logic and fallacy checker, argument maps, and buttons to write and publish blog posts through GitHub. It is not an official Zettlr release. The Mac and Windows installers are on the [Releases page](https://github.com/mrlessegers/zettlr-logic/releases/latest).
 
 <h1 align="center">
   <a href="https://github.com/Zettlr/Zettlr">

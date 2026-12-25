@@ -14,6 +14,7 @@
 
 import { Notification, nativeImage } from 'electron'
 import path from 'path'
+import { APP_NAME } from '@common/app-info'
 
 /**
  * The default icon: The Zettlr logo
@@ -41,7 +42,7 @@ export function showNativeNotification (
   }
 
   const notification = new Notification({
-    title: title ?? 'Zettlr',
+    title: title ?? APP_NAME,
     body: message,
     silent: true,
     icon: defaultIcon,

@@ -17,6 +17,7 @@ import ky, { HTTPError } from 'ky'
 import { URLSearchParams } from 'url'
 import { app } from 'electron'
 import { trans } from '@common/i18n-main'
+import { APP_NAME } from '@common/app-info'
 import type { AppServiceContainer } from 'source/app/app-service-container'
 import { type LanguageToolIgnoredRuleEntry } from '../config/get-config-template'
 
@@ -300,7 +301,7 @@ export default class LanguageTool extends ZettlrCommand {
       // NOTE: For debugging purposes, we send a custom User-Agent string. This
       // should help figure out potential problems in case Zettlr causes large
       // request flows to the official servers
-      'User-Agent': `Zettlr/${app.getVersion()} (${process.platform}-${process.arch})`
+      'User-Agent': `${APP_NAME}/${app.getVersion()} (${process.platform}-${process.arch})`
     }
 
     try {

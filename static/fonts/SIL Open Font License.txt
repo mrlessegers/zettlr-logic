@@ -1,13 +1,24 @@
-Below follow the individual Copyright statements for the fonts Crimson Text, and
-Liberation. Afterwards follows the text of the SIL Open Font License, which is
-shared by all fonts used by Zettlr.
+Below follow the individual Copyright statements for the fonts Crimson Text,
+Inconsolata, and Liberation. Afterwards follows the text of the SIL Open Font License, which is
+shared by all fonts
+except Inconsolata Bold.
 
 == CRIMSON TEXT ==
 
 Copyright (c) 2010, Sebastian Kosch (sebastian@aldusleaf.org), with Reserved Font Name "Crimson Text".
 
+== INCONSOLATA ==
+
+Copyright (c) 2006-2012, Raph Levien, Copyright (c) 2011-2012, Cyreal (cyreal.org)
+
+== INCONSOLATA BOLD ==
+
+Copyright 2006, 2011 Raph Levien. Licensed under the Apache License, Version 2.0:
+http://www.apache.org/licenses/LICENSE-2.0
+
 == LIBERATION ==
 
+Digitized data copyright (c) 2010 Google Corporation.
 Copyright (c) 2012 Red Hat, Inc.
 	with Reserved Font Name Liberation.
 

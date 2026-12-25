@@ -204,6 +204,7 @@ import { type AnyDescriptor } from 'source/types/common/fsal'
 import type { DocumentManagerIPCAPI } from 'source/app/service-providers/documents'
 import { TaskStatus } from 'source/pinia/lrt-store'
 import PopoverLRT from './PopoverLRT.vue'
+import { APP_NAME } from '@common/app-info'
 
 const ipcRenderer = window.ipc
 
@@ -364,10 +365,10 @@ const activeFile = computed(() => documentTreeStore.lastLeafActiveFile)
 const shouldCountChars = computed<boolean>(() => configStore.config.editor.countChars)
 const windowTitle = computed<string>(() => {
   if (activeFile.value === undefined) {
-    return 'Zettlr'
+    return APP_NAME
   }
 
-  return `Zettlr - ${getDocumentTitle(activeFile.value)}`
+  return `${APP_NAME} - ${getDocumentTitle(activeFile.value)}`
 })
 
 // Simple state machine to trigger which of the three shows up when. Below's the

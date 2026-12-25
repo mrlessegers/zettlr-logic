@@ -20,9 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import { trans } from 'source/common/i18n-renderer'
-
-const supportMessage = trans('Support the development of Zettlr')
+const supportMessage = 'Support Zettlr, the original app this one is built on'
 
 function loadUrl (url: string) {
   window.location.href = url

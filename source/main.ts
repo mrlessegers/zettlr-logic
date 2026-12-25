@@ -25,6 +25,8 @@ import {
   getCLIArgument,
   handleExitArguments
 } from '@providers/cli-provider'
+import { APP_NAME, RELEASE_VERSION, REPOSITORY_URL } from '@common/app-info'
+import { adoptUserData } from './app/util/adopt-user-data'
 import { getAppServiceContainer, isAppServiceContainerReady } from './app/app-service-container'
 
 handleExitArguments()
@@ -46,7 +48,7 @@ if (!app.requestSingleInstanceLock()) {
 // To show notifications properly on Windows, we must manually set the appUserModelID
 // See https://www.electronjs.org/docs/tutorial/notifications#windows
 if (process.platform === 'win32') {
-  app.setAppUserModelId('com.zettlr.app')
+  app.setAppUserModelId('io.github.mrlessegers.helios-writer') // Same as in the electron-builder.yml
 }
 
 // Setting custom data dir for user configuration files.
@@ -70,6 +72,8 @@ if (typeof dataDir === 'string') {
   }
   app.setPath('userData', dataDir)
   app.setAppLogsPath(path.join(dataDir, 'logs'))
+} else {
+  adoptUserData(path.join(app.getPath('appData'), 'Zettlr'), app.getPath('userData'))
 }
 
 // On systems with virtual GPUs (i.e. VMs), it might be necessary to disable
@@ -106,13 +110,13 @@ app.whenReady().then(() => {
   // Makes only sense for macOS, as we don't call the showAboutPanel() method
   // programmatically, but either way, it's a little bit nicer.
   app.setAboutPanelOptions({
-    applicationName: 'Zettlr',
-    applicationVersion: app.getVersion(),
-    copyright: `Copyright (c) 2017 - ${(new Date()).getFullYear()} by Hendrik Erz. Licensed via GNU GPL 3.0`,
+    applicationName: APP_NAME,
+    applicationVersion: RELEASE_VERSION,
+    copyright: `Based on Zettlr, Copyright (c) 2017 - ${(new Date()).getFullYear()} by Hendrik Erz. Licensed via GNU GPL 3.0`,
     // version: If we ever introduce a build number. This defaults to the Electron version.
-    credits: 'We would like to thank all contributors to the app, its translators, and those who meticulously update the documentation.',
+    credits: 'A modified version of Zettlr, and not an official Zettlr release. Thanks to Hendrik Erz and all contributors, translators, and documentation writers of Zettlr.',
     authors: ['Hendrik Erz'], // TODO: Somehow generate the contributors list.
-    website: 'https://www.zettlr.com/',
+    website: REPOSITORY_URL,
     iconPath: process.execPath
   })
   // Immediately boot the application. This function performs some initial

@@ -96,7 +96,7 @@ import ButtonControl from '@common/vue/form/elements/ButtonControl.vue'
 import ProgressControl from '@common/vue/form/elements/ProgressControl.vue'
 import { trans } from '@common/i18n-renderer'
 import formatSize from '@common/util/format-size'
-import PACKAGE_JSON from '../../package.json'
+import { RELEASES_URL, RELEASE_VERSION } from '@common/app-info'
 import { computed, onUnmounted, ref } from 'vue'
 import { type UpdateState } from 'source/app/service-providers/updates'
 import { DateTime } from 'luxon'
@@ -116,7 +116,7 @@ const noUpdateMessage = trans('No update available. You have the most recent ver
 const checkForUpdateLabel = trans('Check for updates')
 
 const vibrancyEnabled = configStore.config.window.vibrancy
-const currentVersion = PACKAGE_JSON.version
+const currentVersion = RELEASE_VERSION
 
 const sanitizedChangelog = computed(() => sanitizeHTML(updateState.value.changelog))
 
@@ -137,7 +137,7 @@ const updateState = ref<UpdateState>({
   prerelease: false,
   changelog: '',
   tagName: '',
-  releasePage: 'https://github.com/Zettlr/Zettlr/releases',
+  releasePage: RELEASES_URL,
   compatibleAssets: [],
   name: '',
   full_path: '',

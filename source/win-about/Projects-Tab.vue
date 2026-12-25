@@ -27,6 +27,22 @@
           A JavaScript implementation of the Citation Style Language (CSL)
         </p>
       </div>
+      <div class="project-box" onclick="window.location = 'https://github.com/anthropics/anthropic-sdk-typescript'">
+        <h4 class="project-name">
+          Claude SDK
+        </h4>
+        <p class="project-description">
+          Connects the optional deep check to the Claude API
+        </p>
+      </div>
+      <div class="project-box" onclick="window.location = 'https://core.clarity.design/'">
+        <h4 class="project-name">
+          Clarity
+        </h4>
+        <p class="project-description">
+          Icons of the Clarity Design System
+        </p>
+      </div>
       <div class="project-box" onclick="window.location = 'https://katex.org/'">
         <h4 class="project-name">
           KaTeX

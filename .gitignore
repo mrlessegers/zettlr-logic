@@ -56,3 +56,6 @@ eslint_report.htm
 
 ### Idea ###
 .idea/*
+
+# Collected by scripts/collect-licenses.js while packaging
+resources/licenses/

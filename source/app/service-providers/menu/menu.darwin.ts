@@ -22,6 +22,7 @@ import type LogProvider from '@providers/log'
 import { zoomIn, zoomOut } from './font-zoom'
 import type ConfigProvider from '@providers/config'
 import type DocumentManager from '@providers/documents'
+import { APP_NAME, REPOSITORY_URL } from '@common/app-info'
 import { DocumentType } from '@dts/common/documents'
 import { cmShortcutToElectron } from 'source/common/util/shortcuts'
 import { type MenuShortcutName, getCustomShortcut } from './shortcuts'
@@ -58,7 +59,7 @@ export default function getMenu (
     // APP MENU
     {
       id: 'app-menu',
-      label: 'Zettlr',
+      label: APP_NAME,
       submenu: [
         {
           id: 'macos-about',
@@ -669,11 +670,19 @@ export default function getMenu (
         },
         ...(__UPDATES_DISABLED__ === '0' ? [updateMenuItem] : []),
         {
+          id: 'menu.licenses',
+          label: trans('Licenses and credits'),
+          click: function (_menuitem, _focusedWindow) {
+            shell.openPath(path.join(process.resourcesPath, 'licenses'))
+              .catch(e => logger.error('[Menu Provider] Cannot open the licenses', e))
+          }
+        },
+        {
           type: 'separator'
         },
         {
           id: 'menu.donate',
-          label: trans('Support Zettlr ↗︎'),
+          label: 'Support Zettlr, the original app ↗︎',
           click: function (_menuitem, _focusedWindow) {
             const target = 'https://patreon.com/zettlr'
             shell.openExternal(target).catch(e => {
@@ -685,7 +694,7 @@ export default function getMenu (
           id: 'menu.learn_more',
           label: trans('Visit website ↗︎'),
           click: function (_menuitem, _focusedWindow) {
-            const target = 'https://www.zettlr.com/'
+            const target = REPOSITORY_URL
             shell.openExternal(target).catch(e => {
               logger.error(`[Menu Provider] Cannot open target: ${target}`, e.message)
             })

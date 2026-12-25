@@ -14,6 +14,7 @@
 
 import { dialog, type BrowserWindow, type MessageBoxOptions } from 'electron'
 import { trans } from '@common/i18n-main'
+import { APP_NAME } from '@common/app-info'
 import type LogProvider from '@providers/log'
 
 /**
@@ -31,7 +32,7 @@ export default function promptDialog (logger: LogProvider, win: BrowserWindow|nu
     type: options.type ?? 'info',
     buttons: [trans('Ok')],
     defaultId: 0,
-    title: options.title ?? 'Zettlr',
+    title: options.title ?? APP_NAME,
     message: options.message
   }
 

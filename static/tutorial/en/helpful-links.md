@@ -2,6 +2,7 @@
 
 If you need any help, or want to dig in deeper into Zettlr, the following links will provide you with lots of information online. Follow them by holding `Command` (macOS) or `Control` (Windows/Linux) while clicking on them.
 
+- [Helios Writer on GitHub](https://github.com/mrlessegers/zettlr-logic)
 - [View the documentation](https://docs.zettlr.com)
 - [Get help on Discord](https://go.zettlr.com/discord)
 - [Get help on Reddit](https://www.reddit.com/r/Zettlr)

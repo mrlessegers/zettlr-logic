@@ -1,8 +1,8 @@
 <template>
   <div id="sponsors-tab">
     <p>
-      A special thanks goes out to the sponsors of Zettlr. Become one yourself
-      and support us on our <a href="https://www.patreon.com/zettlr">Patreon page</a>!
+      These people sponsor Zettlr, the original app this one is built on. Become
+      one yourself on the <a href="https://www.patreon.com/zettlr">Patreon page of Zettlr</a>!
     </p>
     <div id="sponsors-container">
       <div v-for="sponsor in sponsors" v-bind:key="sponsor.id" class="sponsor">

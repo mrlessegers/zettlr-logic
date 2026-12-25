@@ -51,6 +51,7 @@
 
 import WindowChrome from '@common/vue/window/WindowChrome.vue'
 import { trans } from '@common/i18n-renderer'
+import { RELEASE_VERSION } from '@common/app-info'
 import { ref, computed } from 'vue'
 
 // Import the tabs
@@ -61,9 +62,7 @@ import LicenseTab from './License-Tab.vue'
 import FontLicenseTab from './Font-License-Tab.vue'
 import DebugTab from './Debug-Tab.vue'
 import { type WindowTab } from '@common/vue/window/WindowTabbar.vue'
-import { useConfigStore } from 'source/pinia'
 
-const configStore = useConfigStore()
 
 const currentTab = ref(0)
 const tabs: WindowTab[] = [
@@ -109,7 +108,7 @@ const windowTitle = computed(() => {
   if (process.platform === 'darwin') {
     return tabs[currentTab.value].label
   } else {
-    return trans('About Zettlr') + ' ' + configStore.config.version
+    return trans('About Zettlr') + ' ' + RELEASE_VERSION
   }
 })
 </script>

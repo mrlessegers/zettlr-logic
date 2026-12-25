@@ -13,6 +13,7 @@
  */
 
 import { trans } from '@common/i18n-renderer'
+import { APP_NAME } from '@common/app-info'
 import { type PreferencesFieldset } from '../App.vue'
 import { PreferencesGroups } from './_preferences-groups'
 import type { ConfigOptions } from 'source/app/service-providers/config/get-config-template'
@@ -25,21 +26,6 @@ import type { ConfigOptions } from 'source/app/service-providers/config/get-conf
  * @return  {Fieldset[]}  The fields
  */
 export function getAdvancedFields (config: ConfigOptions): PreferencesFieldset[] {
-  const betaReleaseItem: PreferencesFieldset = {
-    title: trans('Beta releases'),
-    group: PreferencesGroups.Advanced,
-    infoString: trans('Requires that check for updates is also active.'),
-    help: undefined, // TODO
-    fields: [
-      {
-        type: 'checkbox',
-        label: trans('Notify me about beta releases'),
-        model: 'checkForBeta',
-        disabled: !config.system.checkForUpdates
-      }
-    ]
-  }
-
   return [
     {
       title: trans('Pattern for new file names'),
@@ -142,7 +128,7 @@ export function getAdvancedFields (config: ConfigOptions): PreferencesFieldset[]
               {
                 type: 'form-text',
                 display: 'plain',
-                contents: 'Zettlr'
+                contents: APP_NAME
               }
             ],
             // Image files
@@ -163,7 +149,7 @@ export function getAdvancedFields (config: ConfigOptions): PreferencesFieldset[]
               {
                 type: 'select',
                 options: {
-                  'zettlr': 'Zettlr',
+                  'zettlr': APP_NAME,
                   'system': trans('System default')
                 },
                 model: 'files.images.openWith'
@@ -187,7 +173,7 @@ export function getAdvancedFields (config: ConfigOptions): PreferencesFieldset[]
               {
                 type: 'select',
                 options: {
-                  'zettlr': 'Zettlr',
+                  'zettlr': APP_NAME,
                   'system': trans('System default')
                 },
                 model: 'files.pdf.openWith'
@@ -380,7 +366,6 @@ export function getAdvancedFields (config: ConfigOptions): PreferencesFieldset[]
           group: 'advanced'
         }
       ]
-    },
-    ...(__UPDATES_DISABLED__ === '0'? [betaReleaseItem] : [])
+    }
   ]
 }

@@ -4,6 +4,8 @@ const path = require('path')
 const { FusesPlugin } = require('@electron-forge/plugin-fuses')
 const { FuseV1Options, FuseVersion } = require('@electron/fuses')
 const { getGitHash } = require('./scripts/get-git-hash.js')
+const PACKAGE_JSON = require('./package.json')
+const { collectLicenses } = require('./scripts/collect-licenses.js')
 
 /**
  * This function runs the get-pandoc script in order to download the requested
@@ -93,6 +95,8 @@ module.exports = {
       // This will be baked into the binary so that we know which commit this
       // build was based off on.
       process.env.GIT_COMMIT_HASH = await getGitHash()
+
+      collectLicenses()
 
       // Make sure we can bundle Pandoc.
       if (process.env.BUNDLE_PANDOC === '0') {
@@ -189,7 +193,7 @@ module.exports = {
     force: false // NOTE: By now covered by the global flag on packaging.
   },
   packagerConfig: {
-    appBundleId: 'com.zettlr.app',
+    appBundleId: 'io.github.mrlessegers.helios-writer',
     // This info.plist file contains file association for the app on macOS.
     extendInfo: './scripts/assets/info.plist',
     asar: {
@@ -202,14 +206,9 @@ module.exports = {
     darwinDarkModeSupport: 'true',
     // Electron-forge automatically adds the file extension based on OS
     icon: './resources/icons/icon',
-    // The binary name should always be uppercase Zettlr. As we cannot specify
-    // this on a per-maker basis, we need to output everything this way. With
-    // this property, macOS builds are named Zettlr.app, Windows builds
-    // Zettlr.exe and the linux binaries are called Zettlr (albeit on Linux,
-    // lowercase is preferred). Due to the last issue (Linux binaries being
-    // with capital Z) we have to explicitly set executableName on the Linux
-    // target.
-    name: 'Zettlr',
+    // The binary name should always be the name of the app. As we cannot specify
+    // this on a per-maker basis, we need to output everything this way.
+    name: PACKAGE_JSON.productName,
     // This modified version has no Apple certificate. The build workflow signs
     // the app ad hoc after packaging instead.
     // Since electron-notarize 1.1.0 it will throw instead of simply print a
@@ -230,9 +229,9 @@ module.exports = {
     // include the Pandoc binary (this is why we cannot leave `extraResource`
     // undefined).
     extraResource: process.platform === 'darwin' ? [
-      'resources/icons/icon.code.icns',
-      'resources/icons/Assets.car' // Contains the new Liquid Glass app icon
-    ] : []
+      'resources/licenses',
+      'resources/icons/icon.code.icns'
+    ] : ['resources/licenses']
   },
   plugins: [
     {
@@ -294,8 +293,8 @@ module.exports = {
       name: '@electron-forge/maker-deb',
       config: {
         options: {
-          name: 'zettlr',
-          bin: 'Zettlr', // See packagerConfig.name property,
+          name: PACKAGE_JSON.name,
+          bin: PACKAGE_JSON.productName, // See packagerConfig.name property,
           categories: [ 'Office', 'Education', 'Science' ],
           section: 'editors',
           // size: 500, // NOTE: Estimate, need to refine
@@ -307,8 +306,8 @@ module.exports = {
           icon: './resources/icons/png/512x512.png',
           priority: 'optional',
           mimeType: [ 'text/markdown', 'application/x-tex', 'application/json', 'application/yaml' ],
-          maintainer: 'Hendrik Erz',
-          homepage: 'https://www.zettlr.com'
+          maintainer: PACKAGE_JSON.author.name,
+          homepage: PACKAGE_JSON.homepage
         }
       }
     },
@@ -316,18 +315,18 @@ module.exports = {
       name: '@electron-forge/maker-rpm',
       config: {
         options: {
-          name: 'zettlr',
-          bin: 'Zettlr', // See packagerConfig.name property,
+          name: PACKAGE_JSON.name,
+          bin: PACKAGE_JSON.productName, // See packagerConfig.name property,
           categories: [ 'Office', 'Education', 'Science' ],
           description: 'Your one-stop publication workbench.',
           productDescription: 'Your one-stop publication workbench.',
-          productName: 'Zettlr',
+          productName: PACKAGE_JSON.productName,
           genericName: 'Markdown Editor',
           // Electron forge recommends 512px
           icon: './resources/icons/png/512x512.png',
           license: 'GPL-3.0',
           mimeType: [ 'text/markdown', 'application/x-tex', 'application/json', 'application/yaml' ],
-          homepage: 'https://www.zettlr.com'
+          homepage: PACKAGE_JSON.homepage
         }
       }
     },

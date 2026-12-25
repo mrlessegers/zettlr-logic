@@ -12,7 +12,7 @@
       <WindowTitlebar
         v-if="showTitlebar"
         v-bind:has-vibrancy="!props.disableVibrancy"
-        v-bind:title-content="props.title ?? 'Zettlr'"
+        v-bind:title-content="props.title ?? APP_NAME"
         v-on:dblclick="handleDoubleClick('titlebar')"
       ></WindowTitlebar>
       <WindowMenubar
@@ -79,6 +79,7 @@ import WindowStatusbar, { type StatusbarControl } from './WindowStatusbar.vue'
 import './assets/generic.css'
 import { ref, computed, watch, toRef, onBeforeMount } from 'vue'
 import { useConfigStore, useWindowStateStore } from 'source/pinia'
+import { APP_NAME } from '@common/app-info'
 
 const configStore = useConfigStore()
 const windowStateStore = useWindowStateStore()
@@ -165,7 +166,7 @@ watch(platform, () => {
 })
 
 watch(toRef(props, 'title'), () => {
-  document.title = props.title ?? 'Zettlr'
+  document.title = props.title ?? APP_NAME
 })
 
 watch(isFullscreen, () => {
@@ -181,7 +182,7 @@ onBeforeMount(() => {
 
   // Apply the body class immediately and also set the title
   document.body.classList.add(platform.value)
-  document.title = props.title ?? 'Zettlr'
+  document.title = props.title ?? APP_NAME
 })
 
 function handleDoubleClick (origin: 'titlebar'|'toolbar'): void {

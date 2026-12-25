@@ -10,13 +10,10 @@
   </p>
 
   <div id="button-group">
-    <button v-on:click="loadUrl('https://go.zettlr.com/discord')">
-      {{ discordLabel }}
+    <button v-on:click="loadUrl(`${REPOSITORY_URL}/issues`)">
+      {{ reportLabel }}
     </button>
-    <button v-on:click="loadUrl('https://forum.zettlr.com/')">
-      {{ forumLabel }}
-    </button>
-    <button v-on:click="loadUrl('https://github.com/Zettlr/Zettlr')">
+    <button v-on:click="loadUrl(REPOSITORY_URL)">
       {{ sourceCodeLabel }}
     </button>
   </div>
@@ -26,14 +23,14 @@
 
 <script setup lang="ts">
 import { trans } from 'source/common/i18n-renderer'
+import { REPOSITORY_URL } from '@common/app-info'
 import SupportLogos from '../SupportLogos.vue'
 
 const pageHeading = trans('You\'re All Set!')
 const outroStart = trans('We wish you a great writing experience! Remember to take a look at the preferences to tweak Zettlr even more.')
-const helpInfo = trans('If anything comes up, and you need help, encounter a bug, or have an idea for a new feature, please get in touch with us. Zettlr is maintained by a global community of excellent volunteers who will help you out.')
+const helpInfo = trans('If something does not work, or you have an idea for a new feature, please tell us on GitHub.')
 
-const discordLabel = trans('Join our Discord Server')
-const forumLabel = trans('Join our Community Forum')
+const reportLabel = trans('Report a problem')
 const sourceCodeLabel = trans('View Source Code on GitHub')
 
 function loadUrl (url: string) {

@@ -4,7 +4,7 @@
       <h3>{{ isNew ? trans('New blog post') : trans('Post details') }}</h3>
 
       <template v-if="isLoaded && blog === undefined && error === undefined">
-        <p>{{ trans('No blog found. Open the folder of your blog first, for example “temporalimprints”.') }}</p>
+        <p>{{ trans('No blog found. Open the folder of your blog first.') }}</p>
         <button type="button" v-on:click="openWorkspace()">
           {{ trans('Open workspace…') }}
         </button>

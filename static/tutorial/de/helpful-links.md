@@ -2,6 +2,7 @@
 
 Wenn du Hilfe benötigst oder einfach tiefer in die App einsteigen möchtest, helfen dir die folgenden Links. Du kannst sie öffnen, indem du beim Klicken die `Command` (macOS) oder `Strg`-Taste (Windows/Linux) gedrückt hältst.
 
+- [Helios Writer on GitHub](https://github.com/mrlessegers/zettlr-logic)
 - [Lies die Online-Dokumentation](https://docs.zettlr.com)
 - [Frage nach Hilfe auf unserem Discord-Server](https://go.zettlr.com/discord)
 - [Frage nach Hilfe auf Reddit](https://www.reddit.com/r/Zettlr)

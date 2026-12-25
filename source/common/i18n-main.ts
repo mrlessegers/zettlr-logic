@@ -18,6 +18,7 @@ import { promises as fs } from 'fs'
 import { ipcMain } from 'electron'
 import { type Candidate } from './util/find-lang-candidates'
 import { type LangFileMetadata } from './util/enum-lang-files'
+import { withAppName } from './app-info'
 
 let i18nData: GetTextTranslations|undefined
 let handlerAttached = false
@@ -75,7 +76,7 @@ function getTranslation (msgid: string): string {
  * @return  {string}            The translated and replaced string.
  */
 export function trans (msgid: string, ...args: unknown[]): string {
-  let transString = getTranslation(msgid)
+  let transString = withAppName(getTranslation(msgid))
 
   for (const a of args) {
     transString = transString.replace('%s', String(a)) // Always replace one %s with an arg

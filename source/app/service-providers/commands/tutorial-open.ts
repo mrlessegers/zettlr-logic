@@ -15,6 +15,7 @@
 import path from 'path'
 import ZettlrCommand from './zettlr-command'
 import { app } from 'electron'
+import { APP_NAME } from '@common/app-info'
 import isDir from '@common/util/is-dir'
 import findLangCandidates from '@common/util/find-lang-candidates'
 import type { AppServiceContainer } from 'source/app/app-service-container'
@@ -31,7 +32,7 @@ export default class TutorialOpen extends ZettlrCommand {
    */
   async run (event: string, _arg: any): Promise<any> {
     const tutorialPath = path.join(__dirname, 'tutorial')
-    const targetPath = path.join(app.getPath('documents'), 'Zettlr Tutorial')
+    const targetPath = path.join(app.getPath('documents'), `${APP_NAME} Tutorial`)
     const availableLanguages = await this._app.fsal.readdir(tutorialPath)
 
     const candidates = availableLanguages

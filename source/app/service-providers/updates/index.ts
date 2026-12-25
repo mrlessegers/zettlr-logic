@@ -26,6 +26,7 @@ import { net } from 'electron'
 
 import { ipcMain, app, shell, dialog } from 'electron'
 import { trans } from '@common/i18n-main'
+import { APP_NAME, LATEST_RELEASE_API_URL, RELEASES_URL, RELEASE_VERSION } from '@common/app-info'
 import isFile from '@common/util/is-file'
 import broadcastIpcMessage from '@common/util/broadcast-ipc-message'
 import ProviderContract from '../provider-contract'
@@ -218,9 +219,6 @@ function verifyUpdateServerResponse (response: unknown): response is ServerAPIRe
   })
 }
 
-const CUR_VER = app.getVersion()
-const REPO_URL = 'https://zettlr.com/api/releases/latest'
-const RELEASE_PAGE = 'https://github.com/Zettlr/Zettlr/releases'
 const UPDATE_CHECK_INTERVAL = 1000 * 60 * 60 // 1 hour
 
 /**
@@ -235,7 +233,7 @@ function getUpdateState (): UpdateState {
     updateAvailable: false,
     prerelease: false,
     changelog: '',
-    releasePage: RELEASE_PAGE,
+    releasePage: RELEASES_URL,
     tagName: '',
     compatibleAssets: [],
     name: '',
@@ -355,7 +353,7 @@ export default class UpdateProvider extends ProviderContract {
     this._resetState()
 
     try {
-      this._logger.info(`[Update Provider] Checking ${REPO_URL} for application updates ...`)
+      this._logger.info(`[Update Provider] Checking ${LATEST_RELEASE_API_URL} for application updates ...`)
       let platformString = ''
       if (process.platform === 'win32') {
         platformString = `Windows NT 10.0; ${process.arch}`
@@ -367,15 +365,12 @@ export default class UpdateProvider extends ProviderContract {
         platformString = `Linux ${process.arch === 'x64' ? 'x86_64' : process.arch}`
       }
 
-      const response = await ky(REPO_URL, {
+      const response = await ky(LATEST_RELEASE_API_URL, {
         timeout:  5000,
         method: 'GET',
         headers: {
-          'User-Agent': `Zettlr/${CUR_VER} (${platformString})`
-        },
-        searchParams: new URLSearchParams([
-          [ 'accept-beta', this._config.get('checkForBeta') ]
-        ])
+          'User-Agent': `${APP_NAME}/${RELEASE_VERSION} (${platformString})`
+        }
       })
 
       // Next: Parse the result
@@ -469,7 +464,7 @@ export default class UpdateProvider extends ProviderContract {
     // const parsedResponse = JSON.parse(response.body) as ServerAPIResponse
     const state = getUpdateState()
 
-    const localVersion = semver.parse(CUR_VER) // localVersion
+    const localVersion = semver.parse(RELEASE_VERSION) // localVersion
     const remoteVersion = semver.parse(parsedResponse.tag_name) // remoteVersion
 
     if (localVersion === null || remoteVersion === null) {
@@ -485,6 +480,11 @@ export default class UpdateProvider extends ProviderContract {
     // rules, this makes the nightlies a *prerelease* (and not a ...
     // "postrelease"...? I don't think this term exists). Here we have to do a
     // bit of manual engineering to account for this edge case.
+
+    // Releases of this modified version are named after the Zettlr version they
+    // are based on, plus a build number (e.g. 4.11.1-logic.5), which SemVer
+    // compares as a number. Local builds have no number, count as newer than
+    // all releases with the same base, and thus are never offered an update.
 
     // NOTE: Zettlr makes use of major, minor, and patch versions, plus "betas"
     // (beta, beta.1, beta.2, etc.), and as build-identifiers "nightly".

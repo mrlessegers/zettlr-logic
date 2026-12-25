@@ -1,22 +1,29 @@
 <template>
   <div id="font-license-text">
     <p>
-      Zettlr ships with three font faces, Crimson Text, Liberation, and
+      This app ships with three font faces, Crimson Text, Liberation, and
       Inconsolata. To comply with the SIL Open Font License, we provide the full
       license terms here.
     </p>
     <p>
-      Below follow the individual Copyright statements for the fonts Crimson Text
-      and Liberation. Afterwards follows the text of the SIL Open Font License,
-      which is shared by all fonts used by Zettlr.
+      Below follow the individual Copyright statements for the fonts Crimson Text,
+      Inconsolata, and Liberation. Afterwards follows the text of the SIL Open Font License,
+      which is shared by all fonts except Inconsolata Bold.
     </p>
     <h2>Crimson Text</h2>
     <p>
       Copyright (c) 2010, Sebastian Kosch (sebastian@aldusleaf.org), with Reserved Font Name "Crimson Text".
     </p>
 
+    <h2>Inconsolata</h2>
+    <p>Copyright (c) 2006-2012, Raph Levien, Copyright (c) 2011-2012, Cyreal (cyreal.org).</p>
+    <p>
+      Inconsolata Bold: Copyright 2006, 2011 Raph Levien. Licensed under the
+      <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.
+    </p>
+
     <h2>Liberation</h2>
-    <p>Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.</p>
+    <p>Digitized data copyright (c) 2010 Google Corporation. Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.</p>
 
     <h2>SIL Open Font License</h2>
 

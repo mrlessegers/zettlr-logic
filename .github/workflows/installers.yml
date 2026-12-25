@@ -10,9 +10,9 @@ permissions:
 
 env:
   NODE_VERSION: '22'
-  # This is a modified version, so it must not offer official updates, which
-  # would replace it.
-  ZETTLR_DISABLE_UPDATE_CHECK: '1'
+  # Makes each release unique, since the version in the package.json only changes
+  # with new official Zettlr versions. The app compares it to find updates.
+  BUILD_NUMBER: ${{ github.run_number }}
 
 jobs:
   check:
@@ -49,24 +49,28 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: yarn
       - run: yarn install --immutable
+      - name: Read the app's names
+        shell: bash
+        run: |
+          node -p "const p = require('./package.json'); 'APP_NAME=' + p.productName + '\nFILE_NAME=' + p.name" >> "$GITHUB_ENV"
       - run: yarn package:${{ matrix.script }}
       # Without a paid Apple certificate, sign the app for local use. Apple
       # silicon refuses to run apps that carry no signature at all.
       - name: Sign
         run: |
-          APP="out/Zettlr-darwin-${{ matrix.arch }}/Zettlr.app"
+          APP="out/$APP_NAME-darwin-${{ matrix.arch }}/$APP_NAME.app"
           codesign --force --deep --sign - "$APP"
           codesign --verify --deep --strict "$APP"
       - name: Start the app
         timeout-minutes: 5
         if: matrix.arch == 'arm64'
-        run: node scripts/smoke-test.mjs out/Zettlr-darwin-arm64/Zettlr.app/Contents/MacOS/Zettlr
+        run: node scripts/smoke-test.mjs "out/$APP_NAME-darwin-arm64/$APP_NAME.app/Contents/MacOS/$APP_NAME"
       - name: Create disk image
         run: |
           mkdir -p dmg release
-          mv "out/Zettlr-darwin-${{ matrix.arch }}/Zettlr.app" dmg/
+          mv "out/$APP_NAME-darwin-${{ matrix.arch }}/$APP_NAME.app" dmg/
           ln -s /Applications dmg/Applications
-          hdiutil create -volname Zettlr -srcfolder dmg -format UDZO "release/Zettlr-logic-mac-${{ matrix.arch }}.dmg"
+          hdiutil create -volname "$APP_NAME" -srcfolder dmg -format UDZO "release/$FILE_NAME-mac-${{ matrix.arch }}.dmg"
       - uses: actions/upload-artifact@v6
         with:
           name: mac-${{ matrix.arch }}
@@ -87,17 +91,22 @@ jobs:
       - run: corepack enable
       - run: yarn install --immutable
       - run: choco install unzip -y --no-progress
+      - name: Read the app's names
+        shell: bash
+        run: |
+          node -p "const p = require('./package.json'); 'APP_NAME=' + p.productName + '\nFILE_NAME=' + p.name" >> "$GITHUB_ENV"
       - run: yarn package:win-x64
       - name: Start the app
         timeout-minutes: 5
-        run: node scripts/smoke-test.mjs out/Zettlr-win32-x64/Zettlr.exe
+        shell: bash
+        run: node scripts/smoke-test.mjs "out/$APP_NAME-win32-x64/$APP_NAME.exe"
       - run: yarn release:win-x64
-      - run: mv release/Zettlr-*-x64.exe release/Zettlr-logic-windows-x64.exe
+      - run: mv release/*-x64.exe "release/$FILE_NAME-windows-x64.exe"
         shell: bash
       - uses: actions/upload-artifact@v6
         with:
           name: windows-x64
-          path: release/Zettlr-logic-windows-x64.exe
+          path: release/*-windows-x64.exe
           if-no-files-found: error
 
   release:
@@ -117,21 +126,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # The run number makes each version unique, since the version in
-          # package.json only changes with new official Zettlr versions.
-          VERSION="$(node -p "require('./package.json').version")-logic.${{ github.run_number }}"
-          cat > notes.md <<'NOTES'
+          APP_NAME="$(node -p "require('./package.json').productName")"
+          FILE_NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")-logic.$BUILD_NUMBER"
+          # The app verifies downloaded updates with these checksums
+          (cd installers && sha256sum -- * > ../SHA256SUMS.txt)
+          cat > notes.md <<NOTES
           **Which file do I need?**
 
-          - Mac with an Apple chip (M1 or newer): `Zettlr-logic-mac-arm64.dmg`
-          - Mac with an Intel chip: `Zettlr-logic-mac-x64.dmg`
-          - Windows: `Zettlr-logic-windows-x64.exe`
+          - Mac with an Apple chip (M1 or newer): \`$FILE_NAME-mac-arm64.dmg\`
+          - Mac with an Intel chip: \`$FILE_NAME-mac-x64.dmg\`
+          - Windows: \`$FILE_NAME-windows-x64.exe\`
 
           The apps are not signed with a paid certificate, so macOS and Windows show a warning the first time you open them.
+
+          $APP_NAME is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr) and not an official Zettlr release. See the [credits](https://github.com/$GITHUB_REPOSITORY/blob/v$VERSION/CREDITS.md).
           NOTES
-          gh release create "v$VERSION" installers/* \
+          gh release create "v$VERSION" installers/* SHA256SUMS.txt \
             --target "$GITHUB_SHA" \
-            --title "Zettlr with logic checker $VERSION" \
+            --title "$APP_NAME $VERSION" \
             --notes-file notes.md \
             --generate-notes \
             --latest

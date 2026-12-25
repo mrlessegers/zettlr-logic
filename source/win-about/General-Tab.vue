@@ -1,12 +1,31 @@
 <template>
   <div id="about-general">
     <h1 id="main-heading">
-      Zettlr {{ configStore.config.version }}
+      {{ APP_NAME }} {{ RELEASE_VERSION }}
     </h1>
     <p id="uuid">
       UUID: {{ configStore.config.uuid }}
     </p>
-    <p>{{ dialogIntro }}</p>
+    <p>
+      This app is a modified version of
+      <a href="https://github.com/Zettlr/Zettlr">Zettlr</a>, created by Hendrik
+      Erz and its contributors. Nearly everything in it is their work. It is not
+      an official Zettlr release, and the makers of Zettlr have not checked or
+      endorsed it.
+    </p>
+    <p>
+      Copyright &copy; 2017&ndash;{{ year }} Hendrik Erz and the Zettlr
+      contributors. This app is free software under the GNU GPL v3 license and
+      comes without any warranty. See the
+      <a v-bind:href="REPOSITORY_URL">source code</a> and the
+      <a v-bind:href="`${REPOSITORY_URL}/blob/main/CREDITS.md`">full credits</a>.
+      The licenses of all included software are in the Help menu, under
+      &ldquo;{{ licensesLabel }}&rdquo;.
+    </p>
+    <p>
+      Thanks to the developers of Electron, Node.js, CodeMirror, the Citation
+      Style Language, and Pandoc, which this app builds on:
+    </p>
 
     <div class="projects">
       <div class="flex">
@@ -84,11 +103,13 @@
  */
 
 import { trans } from '@common/i18n-renderer'
+import { APP_NAME, RELEASE_VERSION, REPOSITORY_URL } from '@common/app-info'
 import { useConfigStore } from 'source/pinia'
 
 const configStore = useConfigStore()
 
-const dialogIntro = trans('Zettlr is a project by Hendrik Erz, licensed under the GNU GPL v3 license. It is Open Source, free of charge and based upon the Electron framework. Zettlr would like to thank the developers of Electron, the Node.js framework and the CodeMirror editor for their work. Without them, Zettlr would not be possible. Below you can find all projects that Zettlr uses.')
+const year = new Date().getFullYear()
+const licensesLabel = trans('Licenses and credits')
 const CSLInfo = trans('Zettlr makes use of citeproc to display citations directly in the editor. To this end, Zettlr uses the CitationStyleLanguage (CSL) language and style files. The files have been shipped unaltered with author metadata. More information:')
 const nodeTrademark = trans('All logos and brand names are subject to their rightful owners. Besides using their code, Zettlr is in no way affiliated with any of these projects. Node.js is a trademark of Joyent, Inc.')
 const LanguageToolInfo = trans('Zettlr offers an integration with LanguageTool.org, a service provided by LanguageTooler GmbH. Using this service requires an internet connection and is subject to the privacy policy of LanguageTooler GmbH or the corresponding server that you use.')

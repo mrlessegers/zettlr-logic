@@ -14,6 +14,7 @@
  */
 
 import { type GetTextTranslations } from 'gettext-parser'
+import { withAppName } from './app-info'
 
 const ipcRenderer = window.ipc
 
@@ -60,7 +61,7 @@ function getTranslation (msgid: string): string {
  * @return  {string}         The translated and replaced string.
  */
 export function trans (msgid: string, ...args: any[]): string {
-  let transString = getTranslation(msgid)
+  let transString = withAppName(getTranslation(msgid))
 
   for (const a of args) {
     transString = transString.replace('%s', String(a)) // Always replace one %s with an arg

@@ -14,7 +14,7 @@
           v{{ version }}
         </p>
         <p>
-          <button class="active" v-on:click="loadUrl(`https://zettlr.com/changelog?to_version=${version}`)">
+          <button class="active" v-on:click="loadUrl(RELEASES_URL)">
             {{ whatsChangedLabel }}
           </button>
         </p>
@@ -141,7 +141,7 @@ import WritingMarkdownPage from './pages/WritingMarkdownPage.vue'
 import CitingPage from './pages/CitingPage.vue'
 import WritingCheckPage from './pages/WritingCheckPage.vue'
 import OtherFilesPage from './pages/OtherFilesPage.vue'
-import PACKAGE_JSON from '../../package.json'
+import { RELEASES_URL, RELEASE_VERSION } from '@common/app-info'
 import { trans } from 'source/common/i18n-renderer'
 import SupportLogos from './SupportLogos.vue'
 import { DateTime } from 'luxon'
@@ -156,7 +156,7 @@ const ipcRenderer = window.ipc
 
 const searchParams = new URLSearchParams(window.location.search)
 const mode: string|null = searchParams.get('mode')
-const version = PACKAGE_JSON.version
+const version = RELEASE_VERSION
 
 const configStore = useConfigStore()
 

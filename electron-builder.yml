@@ -2,10 +2,10 @@
 # packages for our officially supported distributions.
 #
 # Formerly the "build" key in the package.json.
-appId: com.zettlr.app
-productName: Zettlr
+appId: io.github.mrlessegers.logic-editor
+# The productName comes from the package.json
 npmRebuild: false
-copyright: Zettlr is licensed under GNU GPL v3.
+copyright: Based on Zettlr, Copyright Hendrik Erz. Licensed under GNU GPL v3.
 fileAssociations:
 - ext: md
   name: Markdown
@@ -39,7 +39,7 @@ mac:
   category: "public.app-category.productivity"
   target:
   - dmg
-  artifactName: "Zettlr-${version}-${arch}.${ext}"
+  artifactName: "${name}-${version}-${arch}.${ext}"
   icon: "./resources/icons/icon.icns"
   darkModeSupport: true
   hardenedRuntime: true
@@ -52,7 +52,7 @@ mac:
 win:
   target:
   - nsis
-  artifactName: "Zettlr-${version}-${arch}.${ext}"
+  artifactName: "${name}-${version}-${arch}.${ext}"
   icon: "./resources/icons/icon.ico"
 #
 # Generic Linux options
@@ -60,19 +60,14 @@ win:
 linux:
   target:
   - AppImage
-  artifactName: "Zettlr-${version}-${arch}.${ext}"
-  executableName: Zettlr
+  artifactName: "${name}-${version}-${arch}.${ext}"
   synopsis: Markdown editor
   category: Office
   icon: "./resources/icons/png"
-  desktop:
-    entry:
-      StartupWMClass: zettlr
 #
 # Configuration for DMG builds
 #
 dmg:
-  background: "./resources/icons/dmg/dmg_back.tiff"
   icon: "./resources/icons/icon.icns"
   contents:
   - x: 130

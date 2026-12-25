@@ -33,8 +33,13 @@ Settings → Privacy & Security, and click **Open Anyway**.
 **Windows:** Run the file. If a blue warning appears, click **More info**, then
 **Run anyway**.
 
-This version replaces an official Zettlr on the same computer, and it does not
-update itself. To update, download the newest release and install it again.
+When a new version is out, the app tells you and can download it. You can also
+check by hand with Help → Check for updates.
+
+**If you used an earlier version of this app**, which was called Zettlr, the new
+one copies your settings when you first start it. Your writing stays where it is.
+If you saved a Claude API key, enter it again. Afterwards you can delete the old
+app. An official Zettlr can stay installed next to this one.
 
 Then click **Open workspace…** in the toolbar, and choose the folder with your
 writing.
@@ -146,76 +151,24 @@ looks, not your Word or PDF files.
 
 ***
 
-*The rest of this page is the original Zettlr README. Its download links lead to
-the official version, without the additions above.*
+## Credits and license
 
-<h1 align="center">
-  <a href="https://github.com/Zettlr/Zettlr">
-    <img src="https://raw.githubusercontent.com/Zettlr/Zettlr/master/resources/icons/png/1024x1024.png" alt="Zettlr" width="256" height="256" />
-  </a>
-  <br/>
-  Zettlr [<em>ˈset·lər</em>]
-</h1>
+This app is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr),
+created by [Hendrik Erz](https://www.hendrik-erz.de/) and its many contributors.
+Nearly everything in it is their work. If the app helps you, please consider
+[supporting Zettlr](https://www.patreon.com/zettlr).
 
-<p align="center"><strong>Your One-Stop Publication Workbench</strong>.</p>
+The [credits](CREDITS.md) name everyone else whose work is included, and list what
+was changed. The app is free software under the [GNU GPL v3](LICENSE).
 
-<p align="center">
-  <a href="https://doi.org/10.5281/zenodo.2580173">
-    <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.2580173.svg" alt="DOI">
-  </a>
-  <a href="https://www.gnu.org/licenses/gpl-3.0">
-    <img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GNU GPL v3">
-  </a>
-  <a href="https://www.zettlr.com/download">
-    <img alt="GitHub tag (latest by date)" src="https://img.shields.io/github/tag-date/Zettlr/Zettlr.svg?label=latest">
-  </a>
-  <img alt="GitHub All Releases" src="https://img.shields.io/github/downloads/Zettlr/Zettlr/total.svg">
-  <img alt="Unit Tests / Lint" src="https://github.com/Zettlr/Zettlr/actions/workflows/check.yml/badge.svg">
-  <img alt="Build" src="https://github.com/Zettlr/Zettlr/workflows/Build/badge.svg">
-</p>
-
-<p align="center">
-  <a href="https://www.zettlr.com/" target="_blank">Homepage</a> |
-  <a href="https://www.zettlr.com/download">Download</a> |
-  <a href="https://docs.zettlr.com/" target="_blank">Documentation</a> |
-  <a href="https://forum.zettlr.com/" target="_blank">Community Forum</a> |
-  <a href="https://go.zettlr.com/discord" target="_blank">Discord</a> |
-  <a href="#contributing">Contributing</a> |
-  <a href="https://zettlr.com/supporters" target="_blank">Support Us</a> |
-  <a rel="me" href="https://fosstodon.org/@zettlr" target="_blank">Mastodon</a>
-</p>
-
-![screenshot](/resources/screenshots/zettlr_view.png)
-
-Zettlr brings simplicity back to your texts. Open-minded writing that adapts to
-your style. Fast information retrieval that finds what matters to you. Versatile
-exporting that enables you to adapt to whatever publication pipeline your
-employer or school uses.
-
-Focus on what matters to you.
-
-**Publish, not perish.**
-
-> [Learn more on our website](https://zettlr.com/).
+If something does not work in this app, please
+[report it here](https://github.com/mrlessegers/zettlr-logic/issues) and not to
+the makers of Zettlr.
 
 ***
 
-**Table of Contents**
-
-- [Features](#features)
-- [Getting Started](#getting-started)
-- [Building from Source](#building-from-source)
-- [Contributing](#contributing)
-  - [Getting Started](#getting-started-1)
-  - [Tech Stack](#tech-stack)
-  - [Debugging](#debugging)
-  - [Architecture Overview](#architecture-overview)
-  - [Development Commands](#development-commands)
-  - [Build Flags](#build-flags)
-  - [Directory Structure](#directory-structure)
-- [Command-Line Switches](#command-line-switches)
-- [VSCode Extension Recommendations](#vscode-extension-recommendations)
-- [License](#license)
+*The rest of this page comes from the original Zettlr README, for people who want
+to work on the code. Its download links lead to the official Zettlr.*
 
 ## Features
 

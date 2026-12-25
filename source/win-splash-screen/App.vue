@@ -5,9 +5,9 @@
       <img src="../../resources/icons/png/128x128.png">
     </div>
     <div id="info">
-      <h1>Zettlr</h1>
+      <h1>{{ APP_NAME }}</h1>
       <p>Your One-Stop Publication Workbench</p>
-      <p>&copy; 2017&ndash;{{ year }} Hendrik Erz</p>
+      <p>Based on Zettlr, &copy; 2017&ndash;{{ year }} Hendrik Erz</p>
     </div>
     <div id="progress">
       <ProgressControl
@@ -42,6 +42,7 @@
 import { ref } from 'vue'
 import ProgressControl from '@common/vue/form/elements/ProgressControl.vue'
 import { trans } from '@common/i18n-renderer'
+import { APP_NAME } from '@common/app-info'
 
 const ipcRenderer = window.ipc
 

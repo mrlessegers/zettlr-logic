@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- The sign for "therefore" (∴) as an argument map: two reasons support a conclusion. -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#1f2d4d"/>
+  <path d="M322 694 512 356 702 694" fill="none" stroke="#f6f1e4" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="322" cy="694" r="78" fill="#f6f1e4"/>
+  <circle cx="702" cy="694" r="78" fill="#f6f1e4"/>
+  <circle cx="512" cy="356" r="112" fill="#1f2d4d"/>
+  <circle cx="512" cy="356" r="92" fill="#f2a93b"/>
+</svg>

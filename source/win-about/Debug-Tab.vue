@@ -2,11 +2,11 @@
   <div id="debug-tab">
     <p>
       This page contains internal debug information for this installation of
-      Zettlr.
+      {{ APP_NAME }}.
     </p>
     <h2>General Information</h2>
     <ul>
-      <li>Zettlr Version: <strong>{{ configStore.config.version }}</strong></li>
+      <li>Version: <strong>{{ RELEASE_VERSION }}</strong></li>
       <li>Build number: <strong><code>{{ commit }}</code></strong> ({{ buildDate }})</li>
       <li>UUID: <strong><code>{{ configStore.config.uuid }}</code></strong></li>
       <li>
@@ -59,6 +59,7 @@
 
 <script setup lang="ts">
 import { DateTime } from 'luxon'
+import { APP_NAME, RELEASE_VERSION } from '@common/app-info'
 import { useConfigStore } from 'source/pinia'
 
 /**

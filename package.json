@@ -1,18 +1,20 @@
 {
   "name": "zettlr",
   "productName": "Zettlr",
-  "homepage": "https://www.zettlr.com",
+  "homepage": "https://github.com/mrlessegers/zettlr-logic",
   "author": {
-    "name": "Hendrik Erz",
-    "email": "info@zettlr.com"
+    "name": "mrlessegers"
   },
+  "contributors": [
+    "Hendrik Erz and the Zettlr contributors (https://github.com/Zettlr/Zettlr)"
+  ],
   "repository": {
     "type": "git",
-    "url": "git://github.com/Zettlr/Zettlr.git"
+    "url": "git+https://github.com/mrlessegers/zettlr-logic.git"
   },
   "version": "4.11.1",
   "license": "GPL-3.0",
-  "description": "Your One-Stop Publication Workbench",
+  "description": "Markdown editor with a logic checker, based on Zettlr",
   "main": ".webpack/main/index.cjs",
   "type": "commonjs",
   "scripts": {

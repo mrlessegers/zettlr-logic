@@ -1,19 +1,20 @@
 # Helios Writer
 
-Helios Writer is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr), a free
-writing app for Markdown with citations and Word export. It is **not an official
-Zettlr release**. It adds:
+A free writing app for research, essays, and blogs. Write in Markdown, cite your
+sources, check your reasoning, and publish your posts.
 
-- **[Logic and fallacy checker](#check-your-arguments):** marks weak reasoning
-  while you write.
-- **[Deep check and argument maps](#deep-check-and-argument-maps):** an AI model
-  on your own computer looks for gaps, or lays out your argument.
-- **[Blog posts](#write-a-blog-post):** a form to start a post or edit its details.
-- **[Publish button](#publish):** sends your writing to GitHub in one step.
-- **[Font menus](#choose-your-fonts):** separate fonts for text and headings.
+Helios Writer is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr).
+It is **not an official Zettlr release**.
 
-The guide below covers these additions. For everything else, see the
-[official Zettlr documentation](https://docs.zettlr.com/).
+![A chapter with citations and its reference list](/resources/screenshots/writing.png)
+
+| [From Zettlr](#writing-with-zettlrs-features) | [Added in Helios Writer](#added-in-helios-writer) |
+| --- | --- |
+| Citations from Zotero and other tools | [Logic and fallacy checker](#check-your-arguments) |
+| Tables, formulas, diagrams, and footnotes | [Deep check and argument maps](#deep-check-and-argument-maps) |
+| Export to Word, PDF, HTML, and more | [Blog posts](#write-a-blog-post) |
+| Search across all of your files | [Publish button](#publish) |
+| Linked notes, split view, and dark mode | [Font menus](#choose-your-fonts) |
 
 ## Install
 
@@ -44,21 +45,71 @@ app. An official Zettlr can stay installed next to this one.
 Then click **Open workspace…** in the toolbar, and choose the folder with your
 writing.
 
-## Check your arguments
+## Writing with Zettlr's features
+
+Everything in this section was made by the Zettlr team. Their
+[documentation](https://docs.zettlr.com/) explains it in full, and also applies to
+Helios Writer.
+
+### Cite your sources
+
+Export your library from Zotero, JabRef, or another tool as CSL JSON or BibTeX, and
+choose that file in Preferences → Citations. Then type `@` to pick a source. The
+citation appears in the text, and the sidebar lists your references, as in the
+picture at the top.
+
+### Tables, formulas, and diagrams
+
+Your files stay plain Markdown, but the app shows them the way they will look:
+tables, LaTeX formulas, Mermaid diagrams, task lists, images, and footnotes.
+
+![A formula, a table, and a diagram in the editor](/resources/screenshots/elements.png)
+
+### Export to Word and other formats
+
+Click the export button in the toolbar and choose a format, such as Word, HTML, or
+PDF. Word files include your citations and the list of references. **Simple PDF**
+works right away, and **XeLaTeX PDF** needs
+[LaTeX](https://www.latex-project.org/get/) on your computer.
+
+![The export window with Word selected](/resources/screenshots/export.png)
+
+### Search all of your files
+
+Click the magnifying glass at the top left to search every file in your open
+folders.
+
+![Search results for one word in several files](/resources/screenshots/search.png)
+
+### Connect your notes
+
+Write `[[` to link to another note, and use `#tags` to group them. You can open two
+files side by side, and switch to dark mode in the View menu.
+
+![Two linked notes side by side in dark mode](/resources/screenshots/split-dark.png)
+
+Zettlr also gives you snippets, writing targets and statistics, a Pomodoro timer,
+custom themes, projects that join many files into one, and a translated interface.
+
+## Added in Helios Writer
+
+The features in this section are not part of Zettlr.
+
+### Check your arguments
 
 The checker works right away and offline. It underlines wording that often signals
 a problem, such as "everyone knows" or a correlation presented as a cause. Point
 at an underlined passage to read why, then choose **Dismiss** or **Turn off this
 check**.
 
-![The checker explains a marked sentence](/resources/screenshots/logic_checker.png)
+![The checker explains a marked sentence](/resources/screenshots/logic-checker.png)
 
 It uses 12 fixed rules, which match phrases and do not understand your argument.
 Treat each mark as a question, not as proof of an error. To switch the checker
 off, or to turn single rules on again, go to Preferences → Spellchecking → Logic
 and fallacies.
 
-## Deep check and argument maps
+### Deep check and argument maps
 
 These need an AI model. The free choice runs on your computer, so your text stays
 there:
@@ -81,11 +132,11 @@ map a selection, a section, or the whole document.
   diagram of claims, reasons, evidence, objections, and gaps. Obsidian can show
   it too.
 
-![An argument map](/resources/screenshots/argument_map.png)
+![An argument map](/resources/screenshots/argument-map.png)
 
 AI models miss problems and raise false alarms, small ones especially.
 
-## Set up publishing
+### Set up publishing
 
 Skip this if you only write on your computer. Publishing needs a folder that is
 connected to a GitHub repository, and Git signed in to GitHub:
@@ -106,10 +157,12 @@ connected to a GitHub repository, and Git signed in to GitHub:
    [GitHub Desktop](https://desktop.github.com), and open its folder in Helios Writer.
 5. Restart Helios Writer if it was open while you installed Git.
 
-## Write a blog post
+### Write a blog post
 
 This works with [Jekyll](https://jekyllrb.com) blogs, whose folder contains
 `_config.yml` and `_posts`.
+
+![The form for the details of a blog post](/resources/screenshots/blog-post.png)
 
 1. Click the pencil icon in the toolbar, or choose File → New file… → Blog post….
 2. Fill in the title, date, categories, and thumbnail. There are optional fields
@@ -121,9 +174,11 @@ With a post open, the same icon changes its details. If your blog has a template
 at `_templates/new-post.md`, new posts use it. Images you paste go to `assets/img`,
 unless you set another folder in the preferences.
 
-## Publish
+### Publish
 
 Open the document and click **Publish** in the toolbar.
+
+![The Publish window for a draft](/resources/screenshots/publish.png)
 
 | Button | What it does |
 | --- | --- |
@@ -144,10 +199,12 @@ Open the document and click **Publish** in the toolbar.
 what to do. The most common cause is the sign-in, so repeat step 2 of
 [Set up publishing](#set-up-publishing).
 
-## Choose your fonts
+### Choose your fonts
 
 Go to Preferences → Appearance → Editor fonts. This only changes how the editor
 looks, not your Word or PDF files.
+
+![Menus for the text and heading fonts](/resources/screenshots/fonts.png)
 
 ***
 
@@ -168,71 +225,7 @@ the makers of Zettlr.
 ***
 
 *The rest of this page comes from the original Zettlr README, for people who want
-to work on the code. Its download links lead to the official Zettlr.*
-
-## Features
-
-- Your Notes are your notes: Zettlr is **privacy-first**
-- **Citations** made easy: Tight and ever-growing integration with your
-  favorite reference manager (Zotero, JabRef, and many others)
-- Available in over a **dozen languages**
-- Draft your publications in a professional environment, with
-  **LaTeX and Word template support**
-- Simple and beautiful exports with [Pandoc](https://pandoc.org/),
-  [LaTeX](https://www.latex-project.org/), and [Textbundle](http://textbundle.org/)
-- **Snippets** allow you to automate insertion of boilerplate code
-- Themes, dark modes, and full flexibility with **custom CSS**
-- **Code highlighting** for many languages
-- Support for state of the art knowledge management techniques (**Zettelkasten**)
-- A powerful **full text search** that helps you find anything, anywhere
-
-… and the best is: **Zettlr is [Free and Open Source Software (FOSS)](https://en.wikipedia.org/wiki/Free_and_open-source_software)!**
-
-## Getting Started
-
-[Download the latest release](https://www.zettlr.com/download/) and install it
-as you would any other app. Currently supported are macOS, Windows, and most
-Linux distributions.
-
-On our website and here on GitHub, we provide a set of installers for the most
-common use-cases. We provide both 64-bit installers as well as installers for
-ARM systems (called "Apple Silicon" in the macOS ecosystem). 32-bit is not
-supported. We offer the following binaries directly:
-
-* macOS (Intel and Apple Silicon)
-* Windows (x64)
-* Debian/Ubuntu (x64 and ARM) 
-* Fedora/Red Hat (x64 and ARM)
-* AppImage (x64 and ARM)
-
-Thanks to our community, we can also offer you a variety of other setup
-opportunities via package managers:
-
-* [Homebrew (macOS)](https://formulae.brew.sh/cask/zettlr)
-* [Aptitude (Ubuntu/Debian)](https://apt.zettlr.com)
-* [Flathub (Linux)](https://flathub.org/apps/details/com.zettlr.Zettlr)
-* [WinGet (Windows)](https://winstall.app/apps/Zettlr.Zettlr)
-* [Chocolatey (Windows)](https://community.chocolatey.org/packages/zettlr/)
-* [Arch Linux](https://wiki.archlinux.org/title/Zettlr)
-
-All other [platforms that Electron supports](https://www.electronjs.org/docs/latest/development/build-instructions-gn#platform-prerequisites)
-are supported as well, but you will need to build the app yourself.
-
-> [!TIP]
-> Zettlr is fully supported by community donations. You can donate once, or
-> monthly. [Learn more on our website](https://www.zettlr.com/supporters).
-> Thank you!
-
-After you have installed Zettlr, [head over to our documentation](https://docs.zettlr.com/)
-to get to know Zettlr. The app ships with a small tutorial which covers the basics.
-
-If you are new to Zettlr, refer to our
-[first time users guide](https://docs.zettlr.com/en/first-time-users/first-steps/).
-You might also want to consider
-[installing LaTeX](https://docs.zettlr.com/en/getting-started/installing-latex/)
-to unlock all export profiles of the app.
-
-![The central window of Zettlr using the dark theme](/resources/screenshots/zettlr_view_dark.png)
+to work on the code.*
 
 ## Building from Source
 

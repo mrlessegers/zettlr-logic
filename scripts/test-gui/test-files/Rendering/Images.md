@@ -6,7 +6,7 @@ This file should demonstrate rendering of images.
 
 First, let us begin with a simple image:
 
-![Zettlr Icon](./assets/full_icon.png)
+![App Icon](./assets/full_icon.png)
 
 ## Inline Test
 

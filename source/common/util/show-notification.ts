@@ -17,7 +17,7 @@ import path from 'path'
 import { APP_NAME } from '@common/app-info'
 
 /**
- * The default icon: The Zettlr logo
+ * The default icon: The logo of this app
  */
 const defaultIcon = nativeImage.createFromPath(path.join(__dirname, '../img/image-preview.png'))
 

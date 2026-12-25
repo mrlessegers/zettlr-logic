@@ -1,8 +1,8 @@
-# Zettlr with logic checker and blog publishing
+# Helios Writer
 
-This is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr), a free
+Helios Writer is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr), a free
 writing app for Markdown with citations and Word export. It is **not an official
-Zettlr release**. This version adds:
+Zettlr release**. It adds:
 
 - **[Logic and fallacy checker](#check-your-arguments):** marks weak reasoning
   while you write.
@@ -22,11 +22,11 @@ Download the file for your computer from the
 
 | Computer | File |
 | --- | --- |
-| Mac with an Apple chip (M1 or newer) | `Zettlr-logic-mac-arm64.dmg` |
-| Mac with an Intel chip | `Zettlr-logic-mac-x64.dmg` |
-| Windows | `Zettlr-logic-windows-x64.exe` |
+| Mac with an Apple chip (M1 or newer) | `helios-writer-mac-arm64.dmg` |
+| Mac with an Intel chip | `helios-writer-mac-x64.dmg` |
+| Windows | `helios-writer-windows-x64.exe` |
 
-**Mac:** Open the file and drag Zettlr to Applications. macOS blocks the first
+**Mac:** Open the file and drag Helios Writer to Applications. macOS blocks the first
 start, because the app is not signed with a paid certificate. Go to System
 Settings → Privacy & Security, and click **Open Anyway**.
 
@@ -66,8 +66,8 @@ there:
 1. Install [Ollama](https://ollama.com/download) and open it.
 2. Download a model. For example, enter `ollama pull qwen3.5:4b` in a terminal.
    Larger models find more, but need more memory.
-3. In Zettlr, go to Preferences → Spellchecking → Logic and fallacies, and choose
-   your model. Without a choice, Zettlr uses the newest one.
+3. In Helios Writer, go to Preferences → Spellchecking → Logic and fallacies, and choose
+   your model. Without a choice, Helios Writer uses the newest one.
 
 You can choose Claude there instead. This needs a paid API key, and sends the text
 you check to Anthropic.
@@ -103,8 +103,8 @@ connected to a GitHub repository, and Git signed in to GitHub:
    ```
 
 4. Clone your repository, for example with
-   [GitHub Desktop](https://desktop.github.com), and open its folder in Zettlr.
-5. Restart Zettlr if it was open while you installed Git.
+   [GitHub Desktop](https://desktop.github.com), and open its folder in Helios Writer.
+5. Restart Helios Writer if it was open while you installed Git.
 
 ## Write a blog post
 
@@ -133,14 +133,14 @@ Open the document and click **Publish** in the toolbar.
 | **Send to GitHub** | Sends any other document that is not part of a blog |
 | **Get newest version from GitHub** | Brings in changes from your other devices |
 
-- Zettlr sends the open document and the images it uses. Other changed files stay
+- Helios Writer sends the open document and the images it uses. Other changed files stay
   on your computer, unless you tick them.
 - A draft gets today's date when you publish it, unless you untick this.
-- If the same lines were changed on GitHub, Zettlr stops and overwrites nothing.
+- If the same lines were changed on GitHub, Helios Writer stops and overwrites nothing.
 - "Not public" means not on your website. If your repository is public, everyone
   can read its drafts on GitHub.
 
-**If it does not work:** your text is still saved on your computer, and Zettlr says
+**If it does not work:** your text is still saved on your computer, and Helios Writer says
 what to do. The most common cause is the sign-in, so repeat step 2 of
 [Set up publishing](#set-up-publishing).
 

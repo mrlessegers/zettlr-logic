@@ -10,9 +10,6 @@ permissions:
 
 env:
   NODE_VERSION: '22'
-  # Makes each release unique, since the version in the package.json only changes
-  # with new official Zettlr versions. The app compares it to find updates.
-  BUILD_NUMBER: ${{ github.run_number }}
 
 jobs:
   check:
@@ -128,7 +125,11 @@ jobs:
         run: |
           APP_NAME="$(node -p "require('./package.json').productName")"
           FILE_NAME="$(node -p "require('./package.json').name")"
-          VERSION="$(node -p "require('./package.json').version")-logic.$BUILD_NUMBER"
+          VERSION="$(node -p "require('./package.json').version")"
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            echo "::notice::Version $VERSION is already released. Raise the version in the package.json to publish a new one."
+            exit 0
+          fi
           # The app verifies downloaded updates with these checksums
           (cd installers && sha256sum -- * > ../SHA256SUMS.txt)
           cat > notes.md <<NOTES

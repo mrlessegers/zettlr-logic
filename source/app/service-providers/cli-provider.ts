@@ -86,7 +86,7 @@ function showHelp (): void {
   console.log('    --clear-cache                     Clears the FSAL cache upon startup')
   console.log('    --disable-hardware-acceleration   Disables hardware acceleration')
   console.log('    --data-dir=FILEPATH               Use FILEPATH as the appData directory')
-  console.log('-m  --launch-minimized                Start Zettlr mimimized to the tray/menu bar')
+  console.log('-m  --launch-minimized                Start minimized to the tray/menu bar')
 }
 
 /**

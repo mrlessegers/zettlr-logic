@@ -1,8 +1,8 @@
-# Credits
+# Credits for Helios Writer
 
 ## Zettlr
 
-This app is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr)
+Helios Writer is a modified version of [Zettlr](https://github.com/Zettlr/Zettlr)
 4.11.1. Zettlr was created by [Hendrik Erz](https://www.hendrik-erz.de/) and is
 built by [its contributors](https://github.com/Zettlr/Zettlr/graphs/contributors),
 including the many people who translate it and write its documentation. Nearly
@@ -26,7 +26,7 @@ December 23, 2026 on:
 - the logic and fallacy checker, the deep check, and argument maps
 - the blog post form and the Publish button
 - menus for the text and heading fonts
-- its own name, icon, settings folder, and update notices
+- its own name (Helios Writer), icon, settings folder, and update notices
 - a newer Turkish dictionary with a clear license
 
 The [list of all changes](https://github.com/mrlessegers/zettlr-logic/commits/main)

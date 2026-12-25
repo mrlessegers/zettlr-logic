@@ -193,7 +193,7 @@ module.exports = {
     force: false // NOTE: By now covered by the global flag on packaging.
   },
   packagerConfig: {
-    appBundleId: 'io.github.mrlessegers.logic-editor',
+    appBundleId: 'io.github.mrlessegers.helios-writer',
     // This info.plist file contains file association for the app on macOS.
     extendInfo: './scripts/assets/info.plist',
     asar: {

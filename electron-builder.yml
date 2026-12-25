@@ -2,7 +2,7 @@
 # packages for our officially supported distributions.
 #
 # Formerly the "build" key in the package.json.
-appId: io.github.mrlessegers.logic-editor
+appId: io.github.mrlessegers.helios-writer
 # The productName comes from the package.json
 npmRebuild: false
 copyright: Based on Zettlr, Copyright Hendrik Erz. Licensed under GNU GPL v3.

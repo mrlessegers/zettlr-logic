@@ -48,7 +48,7 @@ if (!app.requestSingleInstanceLock()) {
 // To show notifications properly on Windows, we must manually set the appUserModelID
 // See https://www.electronjs.org/docs/tutorial/notifications#windows
 if (process.platform === 'win32') {
-  app.setAppUserModelId('io.github.mrlessegers.logic-editor') // Same as in the electron-builder.yml
+  app.setAppUserModelId('io.github.mrlessegers.helios-writer') // Same as in the electron-builder.yml
 }
 
 // Setting custom data dir for user configuration files.

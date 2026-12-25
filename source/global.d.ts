@@ -94,8 +94,6 @@ declare const ONBOARDING_PRELOAD_WEBPACK_ENTRY: string
 declare const __GIT_COMMIT_HASH__: string
 declare const __BUILD_DATE__: string
 declare const __UPDATES_DISABLED__: '1'|'0'
-// The number of the release build; empty for local builds
-declare const __BUILD_NUMBER__: string
 
 declare interface Window {
   /**

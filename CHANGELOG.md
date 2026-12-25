@@ -1,8 +1,11 @@
-# Upcoming
+# Helios Writer 1.0.0
+
+The first release under this name. It is based on Zettlr 4.11.1 and includes the
+changes that Zettlr had prepared for its next version.
 
 ## GUI and Functionality
 
-* This modified version now has its own icon, settings folder, and update
+* This modified version is now called Helios Writer. It has its own icon, settings folder, and update
   notices. It copies the settings of its earlier versions on the first start.
 * The About window, the new menu item "Help → Licenses and credits", and
   `CREDITS.md` name the authors and licenses of everything in the app.

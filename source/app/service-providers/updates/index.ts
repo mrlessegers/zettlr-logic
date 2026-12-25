@@ -481,11 +481,6 @@ export default class UpdateProvider extends ProviderContract {
     // "postrelease"...? I don't think this term exists). Here we have to do a
     // bit of manual engineering to account for this edge case.
 
-    // Releases of this modified version are named after the Zettlr version they
-    // are based on, plus a build number (e.g. 4.11.1-logic.5), which SemVer
-    // compares as a number. Local builds have no number, count as newer than
-    // all releases with the same base, and thus are never offered an update.
-
     // NOTE: Zettlr makes use of major, minor, and patch versions, plus "betas"
     // (beta, beta.1, beta.2, etc.), and as build-identifiers "nightly".
     // This ensures that `semver.lt` will always work properly, indicating that

@@ -8,8 +8,8 @@
     </p>
     <p>
       This app is a modified version of
-      <a href="https://github.com/Zettlr/Zettlr">Zettlr</a>, created by Hendrik
-      Erz and its contributors. Nearly everything in it is their work. It is not
+      <a href="https://github.com/Zettlr/Zettlr">Zettlr</a>
+      {{ ZETTLR_BASE_VERSION }}, created by Hendrik Erz and its contributors. Nearly everything in it is their work. It is not
       an official Zettlr release, and the makers of Zettlr have not checked or
       endorsed it.
     </p>
@@ -103,7 +103,7 @@
  */
 
 import { trans } from '@common/i18n-renderer'
-import { APP_NAME, RELEASE_VERSION, REPOSITORY_URL } from '@common/app-info'
+import { APP_NAME, RELEASE_VERSION, REPOSITORY_URL, ZETTLR_BASE_VERSION } from '@common/app-info'
 import { useConfigStore } from 'source/pinia'
 
 const configStore = useConfigStore()

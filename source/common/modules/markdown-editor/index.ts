@@ -73,14 +73,15 @@ import {
 import {
   applyComment,
   applyTaskList,
-  insertImage,
   insertLink,
+  viewContainsMarkdown,
   applyPandocDivOrSpan
 } from './commands/markdown'
 import { addNewFootnote } from './commands/footnotes'
 
 // Utilities
 import { copyAsHTML, pasteAsPlain } from './util/copy-paste-cut'
+import { chooseAndInsertImages } from './util/insert-images'
 import { highlightRangesEffect } from './plugins/highlight-ranges'
 
 import safeAssign from '@common/util/safe-assign'
@@ -657,7 +658,9 @@ export default class MarkdownEditor extends EventEmitter {
         insertLink(this._instance)
         break
       case 'markdownImage':
-        insertImage(this._instance)
+        if (viewContainsMarkdown(this._instance)) {
+          chooseAndInsertImages(this._instance).catch(err => console.error(err))
+        }
         break
       case 'insertFootnote':
         addNewFootnote(this._instance)

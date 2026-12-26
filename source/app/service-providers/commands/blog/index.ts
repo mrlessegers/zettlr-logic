@@ -13,7 +13,7 @@
  * END HEADER
  */
 
-import { constants as FS_CONSTANTS, promises as fs } from 'fs'
+import { promises as fs } from 'fs'
 import path from 'path'
 import { parse as parseYAML } from 'yaml'
 import { trans } from '@common/i18n-main'
@@ -21,6 +21,8 @@ import { showNativeNotification } from '@common/util/show-notification'
 import isDir from '@common/util/is-dir'
 import isFile from '@common/util/is-file'
 import type { AppServiceContainer } from 'source/app/app-service-container'
+import { stripImageMetadata } from 'source/app/util/strip-image-metadata'
+import { writeUniqueFile } from 'source/app/util/write-unique-file'
 import type {
   AddImageRequest,
   BlogInfo,
@@ -91,7 +93,8 @@ export function findEnclosingBlog (startPath: string): string|undefined {
   return dir
 }
 
-function isInside (dir: string, target: string): boolean {
+/** Whether a path is in a folder, or the folder itself */
+export function isInside (dir: string, target: string): boolean {
   const relative = path.relative(dir, target)
   return relative === '' || (relative !== '..' && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative))
 }
@@ -228,22 +231,9 @@ export default class Blog extends ZettlrCommand {
     if (!isInside(path.join(root, 'assets'), imagePath)) {
       const { name, ext } = path.parse(imagePath)
       const slug = slugify(name)
-      const baseName = slug !== '' ? slug : 'image'
-      const image = await fs.readFile(imagePath)
-      await fs.mkdir(path.join(root, IMAGES), { recursive: true })
-      for (let i = 1; ; i++) {
-        target = path.join(root, IMAGES, `${baseName}${i > 1 ? `-${i}` : ''}${ext.toLowerCase()}`)
-        try {
-          await fs.copyFile(imagePath, target, FS_CONSTANTS.COPYFILE_EXCL)
-          break
-        } catch (err: any) {
-          if (err.code !== 'EEXIST') {
-            throw err
-          } else if (image.equals(await fs.readFile(target))) {
-            break // The same image is there already
-          }
-        }
-      }
+      const fileName = (slug !== '' ? slug : 'image') + ext.toLowerCase()
+      const image = stripImageMetadata(await fs.readFile(imagePath))
+      target = await writeUniqueFile(path.join(root, IMAGES), fileName, image)
     }
     return '/' + encodeURI(path.relative(root, target).split(path.sep).join('/'))
   }

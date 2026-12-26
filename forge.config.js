@@ -262,7 +262,7 @@ module.exports = {
             generateRendererEntrypoint('log_viewer', 'win-log-viewer'),
             generateRendererEntrypoint('preferences', 'win-preferences'),
             generateRendererEntrypoint('tag_manager', 'win-tag-manager'),
-            generateRendererEntrypoint('paste_image', 'win-paste-image'),
+            generateRendererEntrypoint('insert_images', 'win-insert-images'),
             generateRendererEntrypoint('error', 'win-error'),
             generateRendererEntrypoint('about', 'win-about'),
             generateRendererEntrypoint('stats', 'win-stats'),

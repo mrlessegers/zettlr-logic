@@ -578,7 +578,7 @@ const toolbarControls = computed<ToolbarControl[]>(() => {
     {
       type: 'button',
       id: 'markdownImage',
-      title: trans('Insert image'),
+      title: trans('Insert image…'),
       icon: 'image',
       visible: getToolbarButtonDisplay('showMarkdownImageButton')
     },

@@ -36,7 +36,7 @@ import createAboutWindow from './create-about-window'
 import createTagManagerWindow from './create-tag-manager-window'
 import createAssetsWindow from './create-assets-window'
 import createProjectPropertiesWindow from './create-project-properties-window'
-import createPasteImageModal from './create-paste-image-modal'
+import createInsertImagesModal from './create-insert-images-modal'
 import createErrorModal from './create-error-modal'
 import shouldOverwriteFileDialog from './dialog/should-overwrite-file'
 import shouldCloseAllDialog from './dialog/should-close-all'
@@ -57,7 +57,7 @@ import { trans } from '@common/i18n-main'
 import type ConfigProvider from '@providers/config'
 import PersistentDataContainer from '@common/modules/persistent-data-container'
 import { getCLIArgument, LAUNCH_MINIMIZED } from '@providers/cli-provider'
-import type { PasteModalResult } from '../commands/save-image-from-clipboard'
+import type { InsertImagesChoice, InsertImagesInfo } from '@common/modules/insert-images/types'
 import { fileUrlToPath } from 'source/app/util/file-url-to-path'
 
 export interface RequestFilesIPCAPI {
@@ -95,7 +95,7 @@ export default class WindowProvider extends ProviderContract {
   private _preferences: BrowserWindow|null
   private _aboutWindow: BrowserWindow|null
   private _tagManager: BrowserWindow|null
-  private _pasteImageModal: BrowserWindow|null
+  private _insertImagesModal: BrowserWindow|null
   private _errorModal: BrowserWindow|null
   private _printWindowFile: string|undefined
   private _windowState: Map<string, WindowPosition>
@@ -119,7 +119,7 @@ export default class WindowProvider extends ProviderContract {
     this._preferences = null
     this._aboutWindow = null
     this._tagManager = null
-    this._pasteImageModal = null
+    this._insertImagesModal = null
     this._errorModal = null
     this._printWindowFile = undefined
     this._logWindow = null
@@ -801,31 +801,33 @@ export default class WindowProvider extends ProviderContract {
   }
 
   /**
-   * Shows the paste image modal and, after closing, returns
+   * Asks the user how to save and insert images
+   *
+   * @param   {InsertImagesInfo}  info  The images, and where they will go
+   *
+   * @return  {Promise}                 The choice, or undefined if the user has
+   *                                    closed the window
    */
-  async showPasteImageModal (startPath: string): Promise<PasteModalResult|undefined> {
+  async showInsertImagesModal (info: InsertImagesInfo): Promise<InsertImagesChoice|undefined> {
     return await new Promise((resolve, reject) => {
       const firstMainWin = this.getFirstMainWindow()
       if (firstMainWin === undefined) {
-        return reject(new Error('[Window Manager] A paste image modal was requested, but there was no main window open.'))
+        return reject(new Error('[Window Manager] Cannot ask how to insert images, because there was no main window open.'))
       }
-      this._pasteImageModal = createPasteImageModal(this._logger, this._config, firstMainWin, startPath)
+      const modal = createInsertImagesModal(this._logger, this._config, firstMainWin)
+      this._insertImagesModal = modal
 
-      let hasResolved = false
-      ipcMain.once('paste-image-ready', (event, data: PasteModalResult) => {
-        // Resolve now
-        resolve(data)
-        hasResolved = true
-        this._pasteImageModal?.close()
+      // These only listen to this window, and disappear together with it
+      modal.webContents.ipc.handle('insert-images-info', () => info)
+      modal.webContents.ipc.once('insert-images-ready', (event, choice: InsertImagesChoice) => {
+        resolve(choice)
+        modal.close()
       })
 
       // Dereference the modal as soon as it is closed.
-      this._pasteImageModal.on('closed', () => {
-        ipcMain.removeAllListeners('paste-image-ready') // Not to have a dangling listener hanging around
-        if (!hasResolved) {
-          resolve(undefined) // Resolve with undefined to indicate that the user has aborted
-        }
-        this._pasteImageModal = null
+      modal.on('closed', () => {
+        resolve(undefined) // Without effect if there is a choice already
+        this._insertImagesModal = null
       })
     })
   }

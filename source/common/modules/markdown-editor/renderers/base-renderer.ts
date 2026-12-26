@@ -60,6 +60,15 @@ import { configField } from '../util/configuration'
  *                                                            widget for that
  *                                                            node.
  *
+ * @param   {Function}                      getEnd            An optional function
+ *                                                            that returns the
+ *                                                            position up to
+ *                                                            which the widget
+ *                                                            should replace the
+ *                                                            text, if that is
+ *                                                            not the end of the
+ *                                                            node.
+ *
  * @return  {DecorationSet}                                   A set of rendered
  *                                                            decorations.
  */
@@ -67,7 +76,8 @@ function renderWidgets (
   state: EditorState,
   visibleRanges: ReadonlyArray<{ from: number, to: number }>,
   shouldHandleNode: (node: SyntaxNodeRef) => boolean,
-  createWidget: (state: EditorState, node: SyntaxNodeRef) => WidgetType|undefined
+  createWidget: (state: EditorState, node: SyntaxNodeRef) => WidgetType|undefined,
+  getEnd: (state: EditorState, node: SyntaxNodeRef) => number = (_state, node) => node.to
 ): DecorationSet {
   const widgets: Range<Decoration>[] = []
 
@@ -83,14 +93,15 @@ function renderWidgets (
       from,
       to,
       enter: (node) => {
-        // Determine the number of overlapping selections. If these are non-
-        // null, we must not render this widget
-        if (rangeInSelection(state.selection, node.from, node.to, includeAdjacent)) {
+        // First, let the caller decide if they want to handle this node
+        if (!shouldHandleNode(node)) {
           return
         }
 
-        // Then, let the caller decide if they want to handle this node
-        if (!shouldHandleNode(node)) {
+        // Determine the number of overlapping selections. If these are non-
+        // null, we must not render this widget
+        const end = getEnd(state, node)
+        if (rangeInSelection(state.selection, node.from, end, includeAdjacent)) {
           return
         }
 
@@ -113,7 +124,7 @@ function renderWidgets (
           inclusive: false
         })
 
-        widgets.push(widget.range(node.from, node.to))
+        widgets.push(widget.range(node.from, end))
       }
     })
   }
@@ -136,22 +147,28 @@ function renderWidgets (
  *                                          return a widget to render in its
  *                                          place.
  *
+ * @param   {Function}    getEnd            An optional function that returns the
+ *                                          position up to which the widget should
+ *                                          replace the text. Defaults to the end
+ *                                          of the node.
+ *
  * @return  {ViewPlugin}                    The instantiated ViewPlugin
  */
 export function renderInlineWidgets (
   shouldHandleNode: (node: SyntaxNodeRef) => boolean,
-  createWidget: (state: EditorState, node: SyntaxNodeRef) => WidgetType|undefined
+  createWidget: (state: EditorState, node: SyntaxNodeRef) => WidgetType|undefined,
+  getEnd?: (state: EditorState, node: SyntaxNodeRef) => number
 ) {
   const plugin = ViewPlugin.fromClass(class {
     decorations: DecorationSet
 
     constructor (view: EditorView) {
-      this.decorations = renderWidgets(view.state, view.visibleRanges, shouldHandleNode, createWidget)
+      this.decorations = renderWidgets(view.state, view.visibleRanges, shouldHandleNode, createWidget, getEnd)
     }
 
     update (update: ViewUpdate): void {
       if (update.docChanged || update.viewportChanged || update.selectionSet) {
-        this.decorations = renderWidgets(update.view.state, update.view.visibleRanges, shouldHandleNode, createWidget)
+        this.decorations = renderWidgets(update.view.state, update.view.visibleRanges, shouldHandleNode, createWidget, getEnd)
       }
     }
   }, {

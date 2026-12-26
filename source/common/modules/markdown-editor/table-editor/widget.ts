@@ -30,8 +30,7 @@ import { configField } from '../util/configuration'
 import { interceptAnchorClicks } from './util/anchor-callbacks'
 import openMarkdownLink from '../util/open-markdown-link'
 import { sanitizeHTML } from 'source/common/util/sanitize-html'
-import makeValidUri from 'source/common/util/make-valid-uri'
-import { pathDirname } from 'source/common/util/renderer-path-polyfill'
+import { resolveImageUrl } from 'source/common/util/resolve-image-url'
 
 /**
  * This holds the last measured height of each rendered table to provide
@@ -361,19 +360,11 @@ function updateRow (
 
   // Prepare the citation callback
   let { library, path } = view.state.field(configField).metadata
-  const basePath = pathDirname(path)
   library = library === '' ? CITEPROC_MAIN_DB : library
   const onCitation = window.getCitationCallback(library)
 
   // Also, prepare the onImage callback so that images are properly prerendered
-  const onImageSrc = (src: string) => {
-    const isDataUrl = /^data:[a-zA-Z0-9/;=]+(?:;base64){0,1},.+/.test(src)
-    if (isDataUrl) {
-      return src
-    } else {
-      return makeValidUri(src, basePath)
-    }
-  }
+  const onImageSrc = (src: string) => resolveImageUrl(path, src)
 
   for (let i = 0; i < astRow.cells.length; i++) {
     const cell = astRow.cells[i]

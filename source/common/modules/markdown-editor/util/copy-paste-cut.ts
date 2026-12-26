@@ -18,9 +18,7 @@ import { type EditorView } from '@codemirror/view'
 import { md2html } from '@common/modules/markdown-utils'
 import html2md from '@common/util/html-to-md'
 import { configField } from './configuration'
-import { pathBasename, pathDirname, relativePath } from '@common/util/renderer-path-polyfill'
-
-const ipcRenderer = window.ipc
+import { insertImages } from './insert-images'
 
 /**
  * Handles a paste event (both images and text/HTML)
@@ -28,8 +26,6 @@ const ipcRenderer = window.ipc
  * @param  {EditorView}  view  The editor view
  */
 async function handlePaste (view: EditorView): Promise<void> {
-  const basePath = pathDirname(view.state.field(configField).metadata.path)
-
   // First step: Check for images and, if so, insert them.
   const clipboardItems = await navigator.clipboard.read()
   for (const item of clipboardItems) {
@@ -37,22 +33,8 @@ async function handlePaste (view: EditorView): Promise<void> {
     const hasHTML = item.types.includes('text/html')
 
     if (item.types.includes('image/png')) {
-      const pathToInsert: string|undefined = await ipcRenderer.invoke('application', {
-        command: 'save-image-from-clipboard',
-        payload: { startPath: basePath }
-      })
-
-      // If the user aborts the pasting process, the command will return
-      // undefined, so we have to check for this.
-      if (pathToInsert !== undefined) {
-        // Replace backward slashes with forward slashes to make Windows
-        // paths cross-platform compatible
-        const relative = relativePath(basePath, pathToInsert)
-        const sanitizedPath = relative.replace(/\\/g, '/')
-        // We need to replace spaces, since the Markdown parser is strict here
-        const tag = `![${pathBasename(sanitizedPath)}](${sanitizedPath.replace(/ /g, '%20')})`
-        view.dispatch(view.state.replaceSelection(tag), { scrollIntoView: true })
-      }
+      const data = new Uint8Array(await (await item.getType('image/png')).arrayBuffer())
+      await insertImages(view, [{ name: 'image.png', data }])
       return // NOTE: We are ignoring additional images here, because (a) this
       // should normally not happen, and (b) it could be an avenue to block the
       // app if a rogue app adds many items with single images.

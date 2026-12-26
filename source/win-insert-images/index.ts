@@ -7,7 +7,7 @@
  * Maintainer:      Hendrik Erz
  * License:         GNU GPL v3
  *
- * Description:     Main entry point for the paste images modal
+ * Description:     Main entry point for the insert images modal
  *
  * END HEADER
  */

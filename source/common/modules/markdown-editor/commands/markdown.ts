@@ -30,7 +30,7 @@ import { nodeInSelection } from '../util/node-in-selection'
  *
  * @return  {boolean}             Whether the view appears to use Markdown.
  */
-function viewContainsMarkdown (target: EditorView): boolean {
+export function viewContainsMarkdown (target: EditorView): boolean {
   return target.state.facet(language)?.name === 'markdown'
 }
 

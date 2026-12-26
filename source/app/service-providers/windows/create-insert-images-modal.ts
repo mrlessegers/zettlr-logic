@@ -2,7 +2,7 @@
  * @ignore
  * BEGIN HEADER
  *
- * Contains:        createPasteImageModal function
+ * Contains:        createInsertImagesModal function
  * CVM-Role:        Utility function
  * Maintainer:      Hendrik Erz
  * License:         GNU GPL v3
@@ -28,18 +28,18 @@ import setWindowChrome from './set-window-chrome'
  *
  * @return  {BrowserWindow}           The loaded print window
  */
-export default function createPasteImageModal (logger: LogProvider, config: ConfigProvider, win: BrowserWindow, startPath: string): BrowserWindow {
+export default function createInsertImagesModal (logger: LogProvider, config: ConfigProvider, win: BrowserWindow): BrowserWindow {
   const winConf: BrowserWindowConstructorOptions = {
     acceptFirstMouse: true,
     width: 700,
-    height: 600,
+    height: 720,
     modal: true,
     parent: win,
     show: false,
     fullscreenable: false,
     webPreferences: {
       sandbox: true,
-      preload: PASTE_IMAGE_PRELOAD_WEBPACK_ENTRY
+      preload: INSERT_IMAGES_PRELOAD_WEBPACK_ENTRY
     }
   }
 
@@ -48,20 +48,16 @@ export default function createPasteImageModal (logger: LogProvider, config: Conf
 
   const window = new BrowserWindow(winConf)
 
-  const effectiveUrl = new URL(PASTE_IMAGE_WEBPACK_ENTRY)
-  // Add the initial target path to the search params
-  effectiveUrl.searchParams.append('startPath', startPath)
-
   // Load the index.html of the app.
-  window.loadURL(effectiveUrl.toString())
+  window.loadURL(INSERT_IMAGES_WEBPACK_ENTRY)
     .catch(e => {
-      logger.error(`Could not load URL ${PASTE_IMAGE_WEBPACK_ENTRY}: ${e.message as string}`, e)
+      logger.error(`Could not load URL ${INSERT_IMAGES_WEBPACK_ENTRY}: ${e.message as string}`, e)
     })
 
   // EVENT LISTENERS
 
   // Implement main process logging
-  attachLogger(logger, window, 'Paste Image Modal')
+  attachLogger(logger, window, 'Insert Images Modal')
 
   // Only show window once it is completely initialized + maximize it
   window.once('ready-to-show', function () {

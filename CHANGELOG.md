@@ -1,3 +1,27 @@
+# Helios Writer 1.1.0
+
+## GUI and Functionality
+
+* The image button in the toolbar now lets you choose photos on your computer.
+  This also works by pasting them, or by dragging them into the text. The app
+  saves a copy in the `assets/img` folder of your blog, or in a folder named
+  `zettlr.img` next to any other document. You can choose a different folder for
+  documents in the preferences.
+* Before inserting photos, you can choose their size in the text, and make large
+  files smaller. Existing files are never overwritten.
+* Drag the bottom right corner of an image in the text to resize it, or right-click
+  it and choose "Image size".
+* The editor now shows images at the size that is set in the document, and hides
+  the code for it. This includes the form that blogs need, such as
+  `{: style="width:300px"}`.
+* Images with addresses such as `/assets/img/photo.jpg` now appear in posts,
+  drafts, and pages of a blog.
+* Hidden details, such as the place where a photo was taken, are removed from the
+  copies of photos for a blog, including thumbnails.
+* On macOS, HEIC photos from iPhones are converted to JPEG.
+* Fixed pasting images with the context menu, and captions that ended up in the
+  wrong place after the text above an image had changed.
+
 # Helios Writer 1.0.0
 
 The first release under this name. It is based on Zettlr 4.11.1 and includes the

@@ -141,17 +141,34 @@ you check to Anthropic.
 2. Click anywhere in the section you want to check, or select a passage.
 3. Click **Logic: Check** in the bar at the bottom of the window. You can also
    right-click the text and choose **Logic**.
+
+   ![A selected passage, and Logic: Check in the bar at the bottom](/resources/screenshots/logic-select.png)
+
+   The same menu after a right-click:
+
+   ![The right-click menu with Logic open](/resources/screenshots/logic-right-click.png)
+
 4. Choose **Check logic of selection**, **Check logic of this section**, or
    **Check logic of whole document**. A section starts at the heading above your
    cursor and includes its subheadings. Start with one section, because a whole
    document can take several minutes.
+
+   ![The menu with the three ways to check](/resources/screenshots/logic-menu.png)
+
 5. Wait while the bar says "Logic: working …". You can keep writing. To cancel,
    click it and choose **Stop**.
+
+   ![The bar while the check runs, with Stop above it](/resources/screenshots/logic-working.png)
+
+The numbers in the pictures match the steps. On a Mac, the menus look a little
+different, but have the same items.
 
 **Read the results.** The bar shows how many problems were found, and a list opens
 below your text. The passages are also underlined, so you can point at one to read
 about it. Each result names the problem, explains it, and suggests a fix after the
 arrow (→):
+
+![Two results, with the first one explained below the text](/resources/screenshots/logic-results.png)
 
 | Result | What to ask yourself |
 | --- | --- |

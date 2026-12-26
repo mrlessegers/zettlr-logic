@@ -98,44 +98,94 @@ The features in this section are not part of Zettlr.
 
 ### Check your arguments
 
-The checker works right away and offline. It underlines wording that often signals
-a problem, such as "everyone knows" or a correlation presented as a cause. Point
-at an underlined passage to read why, then choose **Dismiss** or **Turn off this
-check**.
+There are two checks. You can use either one, or both:
+
+| | Marks while you write | **Logic: Check** |
+| --- | --- | --- |
+| What it does | Underlines wording that often signals a problem | Reads whole arguments and looks for gaps |
+| When it runs | On its own | Only when you start it |
+| What it needs | Nothing, it works offline | An AI model, [set up once](#deep-check-and-argument-maps) |
+
+To use the marks while you write:
+
+1. Write in English as usual. Wording such as "everyone knows", or a correlation
+   presented as a cause, gets an underline after about a second.
+2. Point at the underlined passage to read what may be wrong.
+3. Rewrite the sentence, add a source, or click **Dismiss** if it is fine as it is.
+   **Turn off this check** stops that kind of mark everywhere.
 
 ![The checker explains a marked sentence](/resources/screenshots/logic-checker.png)
 
-It uses 12 fixed rules, which match phrases and do not understand your argument.
-Treat each mark as a question, not as proof of an error. To switch the checker
-off, or to turn single rules on again, go to Preferences → Spellchecking → Logic
-and fallacies.
+These marks come from 12 fixed rules, which match phrases and do not understand your
+argument. Treat each one as a question, not as proof of an error. Block quotes are
+skipped. To switch the marks off, or to turn single rules on again, go to
+Preferences → Spellchecking → Logic and fallacies.
 
 ### Deep check and argument maps
 
-These need an AI model. The free choice runs on your computer, so your text stays
-there:
+**Set it up once.** The free choice runs on your computer, so your text stays there:
 
 1. Install [Ollama](https://ollama.com/download) and open it.
 2. Download a model. For example, enter `ollama pull qwen3.5:4b` in a terminal.
    Larger models find more, but need more memory.
-3. In Helios Writer, go to Preferences → Spellchecking → Logic and fallacies, and choose
-   your model. Without a choice, Helios Writer uses the newest one.
+3. In Helios Writer, go to Preferences → Spellchecking → Logic and fallacies, and
+   choose your model under **Ollama model**. Without a choice, Helios Writer uses the
+   newest one.
 
 You can choose Claude there instead. This needs a paid API key, and sends the text
 you check to Anthropic.
 
-To use them, click **Logic: Check** at the bottom of the window. You can check or
-map a selection, a section, or the whole document.
+**Check your logic:**
 
-- **Check logic** marks conclusions that do not follow, missing premises,
-  contradictions, and unsupported claims.
-- **Map arguments** saves a new note next to your document, with an outline and a
-  diagram of claims, reasons, evidence, objections, and gaps. Obsidian can show
-  it too.
+1. Open Ollama and your document.
+2. Click anywhere in the section you want to check, or select a passage.
+3. Click **Logic: Check** in the bar at the bottom of the window. You can also
+   right-click the text and choose **Logic**.
+4. Choose **Check logic of selection**, **Check logic of this section**, or
+   **Check logic of whole document**. A section starts at the heading above your
+   cursor and includes its subheadings. Start with one section, because a whole
+   document can take several minutes.
+5. Wait while the bar says "Logic: working …". You can keep writing. To cancel,
+   click it and choose **Stop**.
+
+**Read the results.** The bar shows how many problems were found, and a list opens
+below your text. The passages are also underlined, so you can point at one to read
+about it. Each result names the problem, explains it, and suggests a fix after the
+arrow (→):
+
+| Result | What to ask yourself |
+| --- | --- |
+| **Fallacy** | Is this a known error in reasoning, such as a false dilemma? |
+| **Conclusion does not follow** | Do my reasons really lead to this conclusion? |
+| **Missing premise** | Which step or assumption have I left unsaid? |
+| **Contradiction** | Do I say the opposite somewhere else? |
+| **Unsupported claim** | Which source or evidence can I add? |
+| **Overclaim** | Is my wording stronger than my evidence? |
+
+Orange underlines are the more serious ones. If you agree, revise the passage and
+check it again, which replaces the old results for that part. If you disagree, click
+**Dismiss**. AI models miss problems and raise false alarms, small ones especially,
+so the decision is yours.
+
+**Map your arguments.** Click **Logic: Check** and choose one of the **Map arguments**
+items. Helios Writer saves a new note next to your document and opens it. It contains an
+outline and a diagram of claims, reasons, evidence, objections, and gaps. Obsidian
+can show it too.
 
 ![An argument map](/resources/screenshots/argument-map.png)
 
-AI models miss problems and raise false alarms, small ones especially.
+**If it does not work:** the message appears in the same place, after "Logic: ⚠".
+
+| Message or problem | What to do |
+| --- | --- |
+| Could not reach Ollama | Open the Ollama app and try again |
+| Ollama has no model yet | Do step 2 of the setup |
+| Ollama does not have the model … | Choose another model in the preferences |
+| The model gave no usable answer | Try again, check a shorter passage, or use a larger model |
+| No argument found in this text | Choose a passage that makes a claim and gives reasons |
+| The "selection" items are gray | Select some text first |
+| **Logic: Check** is missing | Open a Markdown document, and tick Preferences → Editor → Status bar → **Show status bar** |
+| The list of results is closed | Click the counts at the right end of the same bar |
 
 ### Add and resize photos
 

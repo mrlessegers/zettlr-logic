@@ -8,6 +8,8 @@ It is **not an official Zettlr release**.
 
 ![A chapter with citations and its reference list](/resources/screenshots/writing.png)
 
+New here? Start with [Install](#install) and [Getting started](#getting-started).
+
 | [From Zettlr](#writing-with-zettlrs-features) | [Added in Helios Writer](#added-in-helios-writer) |
 | --- | --- |
 | Citations from Zotero and other tools | [Logic and fallacy checker](#check-your-arguments) |
@@ -43,8 +45,99 @@ one copies your settings when you first start it. Your writing stays where it is
 If you saved a Claude API key, enter it again. Afterwards you can delete the old
 app. An official Zettlr can stay installed next to this one.
 
-Then click **Open workspace…** in the toolbar, and choose the folder with your
-writing.
+Then follow [Getting started](#getting-started).
+
+## Getting started
+
+The numbers in the pictures match the steps. The pictures were taken on Linux, so
+the window looks a little different on a Mac or on Windows. The buttons are the same.
+
+### 1. Go through the setup
+
+The first time you open the app, it asks about your language, colors, and citations.
+You can change all of this later. On the page **Writing Markdown**, choose
+**Activate Autosave** if you want the app to save your work for you.
+
+<img src="/resources/screenshots/start-setup.png" alt="The setup page with Activate Autosave" width="500">
+
+Afterwards the app opens a short tutorial. You can read it now, or go on with the
+next step. To see it again, choose Help → Open tutorial.
+
+### 2. Open a workspace
+
+A workspace is a normal folder on your computer, for example the one with your
+thesis or your Obsidian vault. The app shows the files in it, and does not move them.
+
+1. Click the folder icon, **Open workspace…**, in the toolbar.
+
+   ![The folder icon in the toolbar](/resources/screenshots/start-open.png)
+
+2. Choose your folder. If you do not have one yet, create it in the same window.
+3. The folder appears on the left, under **Workspaces**. Click it to see its files.
+4. Click a file to open it.
+
+   ![An open workspace with its files on the left](/resources/screenshots/start-workspace.png)
+
+You can open more than one workspace, and the app remembers them. If you no longer
+need the tutorial, first close its tabs with the **×**. Then right-click its folder
+and choose **Close workspace**. This does not delete any files.
+
+### 3. Create a file
+
+1. Click the folder where the file should go.
+2. Click the plus icon, **New file…**, in the toolbar.
+
+   ![The folder on the left, and the plus icon in the toolbar](/resources/screenshots/start-new-file.png)
+
+3. The app suggests a number as the name. Type your own, such as
+   `Literature review`, and save. The ending `.md` is added for you.
+
+The new file opens in its own tab, and appears in the list on the left. Here it
+already has some text:
+
+![The new file in the list and in its tab](/resources/screenshots/start-write.png)
+
+### 4. Write and format your text
+
+Click into the page and type. A few signs format your text while you write:
+
+| Type this | To get |
+| --- | --- |
+| `# Title` | A large heading. Use `##` and `###` for smaller ones |
+| `**bold**` | **bold** |
+| `_italic_` | _italic_ |
+| `- item` | A list |
+| `1. item` | A numbered list |
+| `> text` | A block quote |
+
+The signs disappear when your cursor is somewhere else. You can also select some
+text and use the small toolbar that appears:
+
+![The small toolbar below a selected word](/resources/screenshots/start-format.png)
+
+### 5. Save your work
+
+With autosave on, there is nothing to do. Otherwise press `Cmd+S` on a Mac, or
+`Ctrl+S` on Windows. A `*` before the name in the tab means that there are changes
+that are not saved yet. You can switch autosave on in Preferences → General.
+
+### 6. Add folders
+
+1. Right-click your workspace, or a folder in it.
+2. Choose **New directory…**.
+
+   ![The right-click menu of a folder with New directory](/resources/screenshots/start-new-folder.png)
+
+3. Type a name and press Enter.
+
+   ![The field for the name of the new folder](/resources/screenshots/start-name-folder.png)
+
+The same menu renames and deletes folders. Right-click a file to rename, duplicate,
+or delete it.
+
+Next, you can [cite your sources](#cite-your-sources),
+[check your arguments](#check-your-arguments), or
+[export to Word](#export-to-word-and-other-formats).
 
 ## Writing with Zettlr's features
 

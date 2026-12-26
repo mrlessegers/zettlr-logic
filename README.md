@@ -14,7 +14,8 @@ It is **not an official Zettlr release**.
 | Tables, formulas, diagrams, and footnotes | [Deep check and argument maps](#deep-check-and-argument-maps) |
 | Export to Word, PDF, HTML, and more | [Blog posts](#write-a-blog-post) |
 | Search across all of your files | [Publish button](#publish) |
-| Linked notes, split view, and dark mode | [Font menus](#choose-your-fonts) |
+| Linked notes, split view, and dark mode | [Photos that you can resize](#add-and-resize-photos) |
+| | [Font menus](#choose-your-fonts) |
 
 ## Install
 
@@ -64,26 +65,6 @@ Your files stay plain Markdown, but the app shows them the way they will look:
 tables, LaTeX formulas, Mermaid diagrams, task lists, images, and footnotes.
 
 ![A formula, a table, and a diagram in the editor](/resources/screenshots/elements.png)
-
-### Add and resize photos
-
-1. Click the image button in the toolbar and choose one or more photos. You can
-   also paste them, or drag them into the text.
-2. Choose their size in the text. If a photo is very large, you can also make the
-   file smaller.
-3. Click **Insert**.
-
-The app saves a copy, so your original photo is not changed. For a
-[blog](#write-a-blog-post), it goes to `assets/img`, without hidden details such as
-the place where the photo was taken. For any other document, it goes to a folder
-named `zettlr.img` next to the document, unless you set another folder in the
-preferences.
-
-To resize a photo later, drag its bottom right corner, or right-click it and
-choose **Image size**.
-
-iPhone photos in the HEIC format are converted to JPEG on a Mac. On Windows, save
-them as JPEG first.
 
 ### Export to Word and other formats
 
@@ -155,6 +136,30 @@ map a selection, a section, or the whole document.
 ![An argument map](/resources/screenshots/argument-map.png)
 
 AI models miss problems and raise false alarms, small ones especially.
+
+### Add and resize photos
+
+1. Click the image button in the toolbar and choose one or more photos. You can
+   also paste them, or drag them into the text.
+2. Choose their size in the text. If a photo is very large, you can also make the
+   file smaller.
+3. Click **Insert**.
+
+<img src="/resources/screenshots/insert-photo.png" alt="The window for a new photo, with its folder and size" width="500">
+
+The app saves a copy, so your original photo is not changed. For a
+[blog](#write-a-blog-post), it goes to `assets/img`, without hidden details such as
+the place where the photo was taken. For any other document, it goes to a folder
+named `zettlr.img` next to the document, unless you set another folder in the
+preferences.
+
+To resize a photo later, drag its bottom right corner, or right-click it and
+choose **Image size**.
+
+![Dragging the corner of a photo to resize it](/resources/screenshots/resize-photo.png)
+
+iPhone photos in the HEIC format are converted to JPEG on a Mac. On Windows, save
+them as JPEG first.
 
 ### Set up publishing
 

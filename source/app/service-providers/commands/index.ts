@@ -43,7 +43,7 @@ import Print from './print'
 import RequestMove from './request-move'
 import RootClose from './root-close'
 import RootOpen from './root-open'
-import SaveImageFromClipboard from './save-image-from-clipboard'
+import InsertImages from './insert-images'
 import TutorialOpen from './tutorial-open'
 import UpdateProjectProperties from './update-project-properties'
 import UpdateUserDictionary from './update-user-dictionary'
@@ -89,7 +89,7 @@ export const commands = [
   RequestMove,
   RootClose,
   RootOpen,
-  SaveImageFromClipboard,
+  InsertImages,
   TutorialOpen,
   UpdateProjectProperties,
   UpdateUserDictionary,

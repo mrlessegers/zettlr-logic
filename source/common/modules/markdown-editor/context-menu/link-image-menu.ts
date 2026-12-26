@@ -19,12 +19,14 @@ import showPopupMenu, { type AnyMenuItem } from '@common/modules/window-register
 import { type SyntaxNode } from '@lezer/common'
 import openMarkdownLink from '../util/open-markdown-link'
 import { shortenUrlVisually } from '@common/util/shorten-url-visually'
-import makeValidUri from 'source/common/util/make-valid-uri'
-import { pathDirname } from 'source/common/util/renderer-path-polyfill'
+import { isBlogDocument, resolveImageUrl } from '@common/util/resolve-image-url'
+import { readImageSize } from '@common/pandoc-util/image-size'
+import { getImageWidths } from '@common/modules/insert-images/types'
 import { configField } from '../util/configuration'
 import type { WindowControlsIPCAPI } from 'source/app/service-providers/windows'
 import { findReferenceForLinkLabel, removeMarkdownLink } from '../util/links'
 import { getFormatMenuItems } from './format-items'
+import { getImageAttributes, setImageWidth } from '../util/image-width'
 
 const ipcRenderer = window.ipc
 
@@ -80,7 +82,6 @@ function getURLForNode (node: SyntaxNode, state: EditorState): string|undefined 
  * @param   {{ x: number, y: number }}  coords  The coordinates
  */
 export function linkImageMenu (view: EditorView, node: SyntaxNode, coords: { x: number, y: number }): void {
-  const basePath = pathDirname(view.state.field(configField).metadata.path)
   const url = getURLForNode(node, view.state)
 
   const defaultTpl: AnyMenuItem[] = getFormatMenuItems(view)
@@ -134,11 +135,34 @@ export function linkImageMenu (view: EditorView, node: SyntaxNode, coords: { x: 
     ...defaultTpl
   ]
 
-  const validAbsoluteURI = makeValidUri(url, basePath)
+  const documentPath = view.state.field(configField).metadata.path
+  const validAbsoluteURI = resolveImageUrl(documentPath, url)
   const isFileLink = validAbsoluteURI.startsWith('safe-file://') || validAbsoluteURI.startsWith('file://')
   const isLink = node.type.name !== 'Image'
 
+  const { small, medium, large } = getImageWidths(isBlogDocument(documentPath))
+  const currentWidth = isLink ? undefined : readImageSize(getImageAttributes(view.state, node.to)).width
+  const sizes: Array<[string, string|undefined]> = [
+    [ trans('Original size'), undefined ],
+    [ `${trans('Small')} (${small})`, small ],
+    [ `${trans('Medium')} (${medium})`, medium ],
+    [ `${trans('Large')} (${large})`, large ]
+  ]
+
   const imgTpl: AnyMenuItem[] = [
+    {
+      label: trans('Image size'),
+      type: 'submenu',
+      submenu: sizes.map(([ label, width ]) => ({
+        label,
+        type: 'checkbox',
+        checked: width === currentWidth,
+        action () { setImageWidth(view, node.from, width) }
+      }))
+    },
+    {
+      type: 'separator'
+    },
     {
       label: trans('Copy image to clipboard'),
       id: 'copy-img-to-clipboard',

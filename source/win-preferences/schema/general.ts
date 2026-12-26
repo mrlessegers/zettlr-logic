@@ -71,7 +71,7 @@ export function getGeneralFields (appLangOptions: Record<string, string>): Prefe
     },
     {
       title: trans('Default image folder'),
-      infoString: trans('Automatically suggests this folder to save images to, and searches this folder to propose "other files".'),
+      infoString: trans('Images are saved to this folder, or to “zettlr.img” next to the document if this is empty. It is also searched to propose "other files". Images for a blog always go to its “assets/img” folder.'),
       group: PreferencesGroups.General,
       help: undefined, // TODO
       fields: [

@@ -71,8 +71,8 @@ declare const ERROR_PRELOAD_WEBPACK_ENTRY: string
 declare const ERROR_WEBPACK_ENTRY: string
 declare const LOG_VIEWER_PRELOAD_WEBPACK_ENTRY: string
 declare const LOG_VIEWER_WEBPACK_ENTRY: string
-declare const PASTE_IMAGE_PRELOAD_WEBPACK_ENTRY: string
-declare const PASTE_IMAGE_WEBPACK_ENTRY: string
+declare const INSERT_IMAGES_PRELOAD_WEBPACK_ENTRY: string
+declare const INSERT_IMAGES_WEBPACK_ENTRY: string
 declare const PREFERENCES_PRELOAD_WEBPACK_ENTRY: string
 declare const PREFERENCES_WEBPACK_ENTRY: string
 declare const PRINT_PRELOAD_WEBPACK_ENTRY: string

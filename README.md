@@ -65,6 +65,26 @@ tables, LaTeX formulas, Mermaid diagrams, task lists, images, and footnotes.
 
 ![A formula, a table, and a diagram in the editor](/resources/screenshots/elements.png)
 
+### Add and resize photos
+
+1. Click the image button in the toolbar and choose one or more photos. You can
+   also paste them, or drag them into the text.
+2. Choose their size in the text. If a photo is very large, you can also make the
+   file smaller.
+3. Click **Insert**.
+
+The app saves a copy, so your original photo is not changed. For a
+[blog](#write-a-blog-post), it goes to `assets/img`, without hidden details such as
+the place where the photo was taken. For any other document, it goes to a folder
+named `zettlr.img` next to the document, unless you set another folder in the
+preferences.
+
+To resize a photo later, drag its bottom right corner, or right-click it and
+choose **Image size**.
+
+iPhone photos in the HEIC format are converted to JPEG on a Mac. On Windows, save
+them as JPEG first.
+
 ### Export to Word and other formats
 
 Click the export button in the toolbar and choose a format, such as Word, HTML, or
@@ -171,8 +191,7 @@ This works with [Jekyll](https://jekyllrb.com) blogs, whose folder contains
    website yet.
 
 With a post open, the same icon changes its details. If your blog has a template
-at `_templates/new-post.md`, new posts use it. Images you paste go to `assets/img`,
-unless you set another folder in the preferences.
+at `_templates/new-post.md`, new posts use it.
 
 ### Publish
 
@@ -661,7 +680,7 @@ interrelate.
 │   ├── win-log-viewer                    # Log viewer
 │   ├── win-main                          # Primary application window
 │   ├── win-onboarding                    # Onboarding dialog
-│   ├── win-paste-image                   # Paste-image modal
+│   ├── win-insert-images                 # Modal to insert images
 │   ├── win-preferences                   # Settings window
 │   ├── win-print                         # Print preview
 │   ├── win-project-properties            # Project properties dialog

@@ -13,17 +13,17 @@
  */
 
 import { renderInlineWidgets } from './base-renderer'
-import { type SyntaxNode, type SyntaxNodeRef } from '@lezer/common'
+import { type SyntaxNodeRef } from '@lezer/common'
 import { EditorView, WidgetType } from '@codemirror/view'
 import { type EditorState } from '@codemirror/state'
 import { configField } from '../util/configuration'
-import makeValidUri from '@common/util/make-valid-uri'
+import { isBlogDocument, resolveImageUrl } from '@common/util/resolve-image-url'
 import { linkImageMenu } from '../context-menu/link-image-menu'
 import { trans } from '@common/i18n-renderer'
 import clickAndSelect from './click-and-select'
-import { pathDirname } from '@common/util/renderer-path-polyfill'
 import { syntaxTree } from '@codemirror/language'
-import { parsePandocAttributes, type ParsedPandocAttributes } from 'source/common/pandoc-util/parse-pandoc-attributes'
+import { isKramdown, readImageSize, type ImageSize } from '@common/pandoc-util/image-size'
+import { getImageAt, getImageAttributes, setImageWidth } from '../util/image-width'
 
 const ipcRenderer = window.ipc
 
@@ -45,62 +45,58 @@ function isDataUrl (url: string): boolean {
  */
 const IMAGE_HEIGHT_CACHE = new Map<string, number>()
 
-/**
- * Resolves the actual image URL to load, provided the current file's location.
- *
- * @param   {string}  filePath  The file path
- * @param   {string}  imageUrl  The image URL
- *
- * @return  {string}            The full, absolute path to the image.
- */
-function resolveImageUrl (filePath: string, imageUrl: string): string {
-  const basePath = pathDirname(filePath)
-  return isDataUrl(imageUrl) ? imageUrl : makeValidUri(imageUrl, basePath)
-}
+/** The narrowest width that an image can be dragged to, in pixels */
+const MIN_WIDTH = 40
 
 /**
- * This function checks whether the provided size works with CSS. It returns
- * undefined, if it doesn't recognize the size (e.g., `1\textwidth`), and the
- * size but in lowercase if it does.
- *
- * @param   {string}            size  The arbitrary size argument
- *
- * @return  {string|undefined}        The normalized size if recognized, or undefined.
+ * Applies the size that is set in the document, or else the maximum size from
+ * the preferences, to the elements of an image.
  */
-function normalizeSize (size?: string): string | undefined {
-  if (size === undefined || !/[\d\.]+(?:cm|mm|in|px|pt|pc|em|ex|ch|rem|vw|vh|vmin|vmax|%)/i.test(size)) {
-    return undefined
-  }
+function applySize (figure: HTMLElement, img: HTMLElement, size: ImageSize, view: EditorView): void {
+  const { width, height } = size
+  const isSized = width !== undefined || height !== undefined
+  const { imagePreviewHeight, imagePreviewWidth } = view.state.field(configField)
+  const maxWidth = Number.isNaN(imagePreviewWidth) ? '100%' : `${imagePreviewWidth}%`
+  const maxHeight = Number.isNaN(imagePreviewHeight) ? '100vh' : `${imagePreviewHeight}vh`
 
-  return size.toLowerCase()
+  // The figure has the size, and the image fills it. A percentage on the image
+  // would be relative to the figure instead of the page.
+  figure.style.width = width ?? ''
+  figure.style.maxWidth = isSized ? '100%' : maxWidth
+  figure.style.maxHeight = isSized ? '' : maxHeight
+  img.style.width = width !== undefined ? '100%' : ''
+  img.style.height = height !== undefined && !height.endsWith('%') ? height : ''
+  // Without a size, the image needs the same limits as the figure. Otherwise it
+  // would be cropped.
+  img.style.maxWidth = isSized ? '100%' : maxWidth
+  img.style.maxHeight = isSized ? '' : maxHeight
 }
 
 class ImageWidget extends WidgetType {
   /**
    * Creates a new image widget.
    *
-   * @param  {SyntaxNode}              node                   The image's Node
    * @param  {string}                  imageTitle             The parsed image title (can be the ALT text)
    * @param  {string}                  imageUrl               The original raw image url
    * @param  {string}                  resolvedImageUrl       The resolved, absolute path to the image
    * @param  {string}                  altText                The alt text
    * @param  {boolean}                 isReferenceStyleImage  True for ref-style images, false for inlines.
-   * @param  {ParsedPandocAttributes}  data                   Parsed Pandoc attributes
+   * @param  {ImageSize}               size                   The size that is set in the document
    */
   constructor (
-    readonly node: SyntaxNode,
     readonly imageTitle: string,
     readonly imageUrl: string,
     readonly resolvedImageUrl: string,
     readonly altText: string,
     readonly isReferenceStyleImage: boolean,
-    readonly data: ParsedPandocAttributes
+    readonly size: ImageSize
   ) {
     super()
   }
 
   eq (other: ImageWidget) {
-    return this.imageTitle === other.imageTitle && this.imageUrl === other.imageUrl && this.altText === other.altText
+    return this.imageTitle === other.imageTitle && this.imageUrl === other.imageUrl && this.altText === other.altText &&
+      this.size.width === other.size.width && this.size.height === other.size.height
   }
 
   get estimatedHeight (): number {
@@ -114,43 +110,26 @@ class ImageWidget extends WidgetType {
     const figure = document.createElement('figure')
     figure.classList.add('image-preview')
 
-    // Retrieve and apply the size constraints
-    const { imagePreviewHeight, imagePreviewWidth } = view.state.field(configField)
-    const defaultWidth = (!Number.isNaN(imagePreviewWidth)) ? `${imagePreviewWidth}%` : '100%'
-    const defaultHeight = (!Number.isNaN(imagePreviewHeight)) ? `${imagePreviewHeight}vh` : '100vh'
-
-    // Normalize the local width/height arguments
-    const normWidth = normalizeSize(this.data.properties?.width)
-    const normHeight = normalizeSize(this.data.properties?.height)
-    // Generate maxWidth/height properties
-    const maxWidth = normWidth !== undefined ? `min(${normWidth}, ${defaultWidth})` : defaultWidth
-    const maxHeight = normHeight !== undefined ? `min(${normHeight}, ${defaultHeight})` : defaultHeight
-
-    figure.style.maxWidth = maxWidth
-    figure.style.maxHeight = maxHeight
-
     // Display a context menu with the current image node
     figure.addEventListener('contextmenu', (event) => {
       event.preventDefault()
       event.stopPropagation()
-      const node = syntaxTree(view.state).resolve(parseInt(img.dataset.from ?? '-1', 10), 1)
-      linkImageMenu(view, node, { x: event.clientX, y: event.clientY })
+      // The position may have changed since the image was drawn
+      const node = getImageAt(view.state, view.posAtDOM(figure))
+      if (node !== undefined) {
+        linkImageMenu(view, node, { x: event.clientX, y: event.clientY })
+      }
     })
 
     //////////////////////////////////////////
     // IMG
     //////////////////////////////////////////
     const img = document.createElement('img')
-    // We need to apply the same max width/height styles to the image as to the
-    // figure. Otherwise the image will be cropped.
-    img.style.maxWidth = maxWidth
-    img.style.maxHeight = maxHeight
+    applySize(figure, img, this.size, view)
     img.alt = this.altText
     img.title = this.imageTitle
 
     // Store some crucial information on the node itself
-    img.dataset.from = String(this.node.from)
-    img.dataset.to = String(this.node.to)
     img.dataset.originalUrl = this.imageUrl
     img.dataset.title = this.imageTitle
 
@@ -177,25 +156,26 @@ class ImageWidget extends WidgetType {
       } else if (!figure.contains(openExternally)) {
         figure.appendChild(openExternally)
       }
+    }
 
+    // The size changes when the image loads, and when the user resizes it
+    new ResizeObserver(() => {
       const { width, height } = figure.getBoundingClientRect()
+      if (width === 0 || height === 0) {
+        return // Currently not visible
+      }
 
       // Determine if the image is wide enough to display the surrounding elements
-      if (width >= 256 && height >= 128) {
-        size.style.display = ''
-        caption.style.display = ''
-        openExternally.style.display = ''
-      } else {
-        size.style.display = 'none'
-        caption.style.display = 'none'
-        openExternally.style.display = 'none'
-      }
+      const display = width >= 256 && height >= 128 ? '' : 'none'
+      size.style.display = figure.classList.contains('resizing') ? '' : display
+      caption.style.display = display
+      openExternally.style.display = display
 
       // Lastly, cache the image's resolved height. This can quickly become
       // inaccurate, but can be solved by the user with a simple Ctrl+A, which
       // will force-reload everything.
       IMAGE_HEIGHT_CACHE.set(this.resolvedImageUrl, height)
-    }
+    }).observe(figure)
 
     //////////////////////////////////////////
     // CAPTION
@@ -210,13 +190,13 @@ class ImageWidget extends WidgetType {
         return
       }
 
-      const { from, to, attributes, originalUrl } = img.dataset
-      if (from === undefined || to === undefined) {
+      // The position may have changed since the image was drawn
+      const node = getImageAt(view.state, view.posAtDOM(figure))
+      if (node === undefined) {
         return
       }
 
-      const nodeFrom = parseInt(from, 10)
-      const nodeTo = parseInt(to, 10)
+      const { originalUrl } = img.dataset
 
       event.preventDefault()
       event.stopPropagation()
@@ -225,17 +205,18 @@ class ImageWidget extends WidgetType {
       const newCaption = caption.textContent.replace(/"/g, '\\"')
       // "Why are you setting the caption both as the image description and title?"
       // Well, since all exports sometimes use this, sometimes the other value.
-      const newImageTag = `![${newCaption}](${originalUrl} "${newCaption}")${attributes ?? ''}`
+      const newImageTag = `![${newCaption}](${originalUrl} "${newCaption}")`
       // Remove the event listeners beforehand to prevent multiple dispatches
       caption.removeEventListener('keydown', updateCaptionFunction)
       caption.removeEventListener('focusout', updateCaptionFunction)
-      view.dispatch({ changes: { from: nodeFrom, to: nodeTo, insert: newImageTag } })
+      view.dispatch({ changes: { from: node.from, to: node.to, insert: newImageTag } })
     }
 
     // If this is NOT a reference style image (hence, an inline image), we can
     // automagically update the title.
     if (!this.isReferenceStyleImage) {
       caption.contentEditable = 'true'
+      caption.dataset.placeholder = trans('Add a caption…')
       caption.addEventListener('keydown', updateCaptionFunction)
       caption.addEventListener('focusout', updateCaptionFunction)
     } else {
@@ -285,10 +266,61 @@ class ImageWidget extends WidgetType {
     const size = document.createElement('span')
     size.classList.add('image-size-info')
 
+    //////////////////////////////////////////
+    // RESIZING
+    //////////////////////////////////////////
+    const handle = document.createElement('span')
+    handle.classList.add('resize-handle')
+    handle.setAttribute('title', trans('Drag to resize'))
+    handle.addEventListener('pointerdown', event => {
+      if (event.button !== 0) {
+        return
+      }
+
+      event.preventDefault()
+      event.stopPropagation()
+      handle.setPointerCapture(event.pointerId)
+      figure.classList.add('resizing')
+
+      // Percentages are relative to the line that contains the image
+      const line = figure.closest('.cm-line') ?? view.contentDOM
+      const { paddingLeft, paddingRight } = getComputedStyle(line)
+      const lineWidth = line.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight)
+      const startWidth = figure.getBoundingClientRect().width
+      const isBlog = isBlogDocument(view.state.field(configField).metadata.path)
+      let width: string|undefined
+
+      const onMove = (moveEvent: PointerEvent): void => {
+        const pixels = Math.min(lineWidth, Math.max(MIN_WIDTH, startWidth + moveEvent.clientX - event.clientX))
+        width = isBlog ? `${Math.round(pixels)}px` : `${Math.max(1, Math.round(pixels / lineWidth * 100))}%`
+        applySize(figure, img, { width }, view)
+        size.textContent = width
+      }
+
+      const onEnd = (endEvent: PointerEvent): void => {
+        figure.classList.remove('resizing')
+        handle.removeEventListener('pointermove', onMove)
+        handle.removeEventListener('pointerup', onEnd)
+        handle.removeEventListener('pointercancel', onEnd)
+        if (width === undefined) {
+          return // A mere click
+        } else if (endEvent.type === 'pointerup') {
+          setImageWidth(view, view.posAtDOM(figure), width)
+        } else {
+          applySize(figure, img, this.size, view)
+        }
+      }
+
+      handle.addEventListener('pointermove', onMove)
+      handle.addEventListener('pointerup', onEnd)
+      handle.addEventListener('pointercancel', onEnd)
+    })
+
     // Finally, construct the DOM tree, start loading the image, and return
     figure.appendChild(img)
     figure.appendChild(caption)
     figure.appendChild(size)
+    figure.appendChild(handle)
 
     img.src = resolveImageUrl(view.state.field(configField).metadata.path, this.imageUrl)
 
@@ -302,8 +334,6 @@ class ImageWidget extends WidgetType {
     try {
       // First, update the image itself
       const img = dom.querySelector('img')! as HTMLImageElement
-      img.dataset.from = String(this.node.from)
-      img.dataset.to = String(this.node.to)
       img.dataset.originalUrl = this.imageUrl
 
       if (img.dataset.title !== this.imageTitle) {
@@ -311,6 +341,8 @@ class ImageWidget extends WidgetType {
         const caption = dom.querySelector('figcaption')! as HTMLElement
         caption.textContent = this.imageTitle.replace(/\\"/g, '"') // Un-escape title
       }
+
+      applySize(dom, img, this.size, view)
 
       const resolvedURL = resolveImageUrl(view.state.field(configField).metadata.path, this.imageUrl)
 
@@ -341,6 +373,9 @@ function createWidget (state: EditorState, node: SyntaxNodeRef): ImageWidget | u
     console.warn('Found an image node with fewer than two LinkMarks. This should not happen and indicates an error in the parser.')
     return undefined
   }
+
+  // Images can be followed by attributes that, e.g., set their size.
+  const size = readImageSize(getImageAttributes(state, node.to))
 
   // Alt text is everything between the first and second LinkMark. It is shared
   // by both inline and reference-style images.
@@ -411,7 +446,7 @@ function createWidget (state: EditorState, node: SyntaxNodeRef): ImageWidget | u
         }
 
         // Set the imageWidget
-        imageWidget = new ImageWidget(node.node, title, url, resolvedImageSrc, alt, true, {})
+        imageWidget = new ImageWidget(title, url, resolvedImageSrc, alt, true, size)
       }
     })
 
@@ -445,21 +480,21 @@ function createWidget (state: EditorState, node: SyntaxNodeRef): ImageWidget | u
     const titleNode = node.node.getChild('LinkTitle')
     const title = titleNode === null ? alt : state.sliceDoc(titleNode.from, titleNode.to)
 
-    // Inline images can be followed by a Pandoc Attributes span that can, e.g.,
-    // constrain the image size.
-    let data: ParsedPandocAttributes = {}
-    const nextSibling = node.node.nextSibling
-    if (nextSibling !== null && nextSibling.name === 'PandocAttribute') {
-      try {
-        const text = state.sliceDoc(nextSibling.from, nextSibling.to)
-        data = parsePandocAttributes(text)
-      } catch (err) {
-        // Silently ignore error
-      }
-    }
-
-    return new ImageWidget(node.node, title, url, resolvedImageSrc, alt, false, data)
+    return new ImageWidget(title, url, resolvedImageSrc, alt, false, size)
   }
+}
+
+/**
+ * Hides the code for the size together with the image. If the code only works in
+ * the other kind of document, it remains visible, since it will also be visible
+ * on the website or in the exported file.
+ */
+function getEnd (state: EditorState, node: SyntaxNodeRef): number {
+  const attributes = getImageAttributes(state, node.to)
+  const { width, height } = readImageSize(attributes)
+  const isBlog = isBlogDocument(state.field(configField).metadata.path)
+  const isHidden = (width !== undefined || height !== undefined) && isKramdown(attributes) === isBlog
+  return isHidden ? node.to + attributes.length : node.to
 }
 
 export const renderImages = [
@@ -480,6 +515,16 @@ export const renderImages = [
       },
       '& :not(img)': { opacity: '0' },
       '&:hover :not(img), &:focus-within :not(img)': { opacity: '1' },
+      '& .resize-handle': {
+        position: 'absolute',
+        right: '0',
+        bottom: '0',
+        width: '18px',
+        height: '18px',
+        cursor: 'nwse-resize',
+        touchAction: 'none',
+        background: 'linear-gradient(135deg, transparent 50%, rgba(0, 0, 0, .7) 50%)'
+      },
       '& .image-size-info, & figcaption, & .open-externally-button': {
         position: 'absolute',
         transition: '0.2s opacity ease',
@@ -504,12 +549,16 @@ export const renderImages = [
       '& figcaption': {
         bottom: '10px',
         left: '10px',
-        right: '10px',
+        right: '22px', // Leaves room for the resize handle
         cursor: 'text', // Captions can be edited
         // Codemirror 6's drawCursor plugin makes the actual cursor transparent,
         // so we have to reset it here for the contenteditables. Same for
         // selection backgrounds.
         caretColor: 'rgb(255, 255, 255)',
+        '&:empty::before': {
+          content: 'attr(data-placeholder)',
+          opacity: '0.7'
+        },
         '&::selection': {
           color: 'black',
           // Overwrite the important by the plugin
@@ -518,5 +567,5 @@ export const renderImages = [
       }
     }
   }),
-  renderInlineWidgets(shouldHandleNode, createWidget)
+  renderInlineWidgets(shouldHandleNode, createWidget, getEnd)
 ]
